@@ -2876,7 +2876,8 @@ function formularioSancionManual() {
     <summary style="cursor:pointer;font-weight:700;color:#1a3fcc;font-family:Arial,sans-serif;font-size:14px;">➕ Agregar suspensión por informe del árbitro</summary>
     <div style="font-size:12px;color:#666;margin:10px 0;font-family:Arial,sans-serif;">
       Para sanciones que no salen de una planilla (por ejemplo, insultos desde afuera de la cancha).
-      Elegí el partido donde ocurrió: la suspensión se cumple con las planillas que el club cargue después.
+      Elegí el partido donde ocurrió (puede ser de otros clubes, por ejemplo si el jugador estaba en la tribuna):
+      la suspensión se cumple con las planillas que su club cargue después.
       Se aplica en todas las categorías donde figura ese jugador en el club.
     </div>
     <div class="add-fixture-form">
@@ -2918,8 +2919,10 @@ async function cargarOpcionesSancion() {
 
   const [{ data: jug }, { data: par }] = await Promise.all([
     sb.from("jugadores").select("id,nombre").eq("club_id", clubId).eq("categoria", cat).eq("activo", true).order("nombre"),
+    // Todos los partidos de esa categoría, no solo los del club del jugador: el hecho puede
+    // haber pasado en un partido de otros clubes (ej. un jugador que insulta desde la tribuna).
     sb.from("partidos").select("id,fecha_nro,fecha_cal,club_local_id,club_visitante_id").eq("categoria", catPartido)
-      .or(`club_local_id.eq.${clubId},club_visitante_id.eq.${clubId}`).order("fecha_cal", { ascending: false })
+      .order("fecha_cal", { ascending: false })
   ]);
   (jug || []).forEach(j => {
     const o = document.createElement("option"); o.value = j.id; o.textContent = j.nombre; selJug.appendChild(o);
