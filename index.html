@@ -960,11 +960,6 @@
 
   .club-badge { width: 20px; height: 20px; object-fit: contain; vertical-align: middle;
                 margin-right: 7px; border-radius: 4px; background: white; }
-  .admin-header {
-    background: linear-gradient(180deg, #1a3fccf0 0%, #1a3fccc0 35%, #1a3fcc40 70%, transparent 100%);
-    padding: 26px 20px 40px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  }
   .btn-nueva-planilla {
     background: var(--yellow); color: #1a1f3a; border: none; border-radius: 8px;
     padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: Arial, sans-serif;
@@ -976,48 +971,6 @@
   .add-fixture-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; padding: 12px; background: #f8f9ff; border-radius: 10px; }
   .add-fixture-form select, .add-fixture-form input { padding: 7px 10px; border: 1.5px solid #d0d8ff; border-radius: 8px; font-size: 12px; font-family: Arial, sans-serif; }
 
-  /* ── Header de club (Mi Club) ── */
-  .club-hero {
-    padding: 26px 20px 40px 20px;
-    display: flex; flex-direction: row; align-items: center; gap: 16px;
-    text-align: left;
-  }
-  .club-hero-escudo {
-    width: 88px; height: 88px; object-fit: contain; flex-shrink: 0;
-  }
-  .club-hero-nombre {
-    font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 2px;
-    text-transform: uppercase; color: white; line-height: 1.05;
-  }
-
-  /* ── Barra inferior glassmorfismo (categorías + salir) ── */
-  .bottom-nav-wrap { position: relative; padding-bottom: 96px; min-height: 100vh; box-sizing: border-box; }
-  .bottom-nav {
-    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
-    display: flex; gap: 1px; align-items: center;
-    background: rgba(20,30,70,0.45);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 999px;
-    padding: 8px 6px;
-    box-shadow: 0 10px 32px rgba(0,0,0,0.35);
-    z-index: 150;
-    max-width: calc(100vw - 24px);
-    overflow-x: auto;
-  }
-  .bn-item {
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    background: none; border: none; color: rgba(255,255,255,0.75);
-    padding: 8px 7px; border-radius: 999px; cursor: pointer;
-    font-family: Arial, sans-serif; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.2px; white-space: nowrap; transition: all 0.15s;
-  }
-  .bn-item .bn-icon { font-size: 17px; line-height: 1; }
-  .bn-item.active { background: rgba(255,255,255,0.22); color: white; }
-  .bn-item.bn-exit { color: #ffb0b0; }
-  .bn-item.bn-exit.active, .bn-item.bn-exit:hover { background: rgba(224,48,48,0.35); color: white; }
-
   /* ── Posiciones: minimizada por defecto, expandible ── */
   .pos-table .col-extra { display: none; }
   .pos-table.expandida .col-extra { display: table-cell; }
@@ -1027,6 +980,178 @@
   .btn-expandir {
     background: none; border: 1.5px solid #d0d8ff; color: #1a3fcc; border-radius: 20px;
     padding: 5px 12px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: Arial, sans-serif;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     ESTILO MÓVIL: color del club, escudo de fondo en movimiento,
+     letra "Estadio" (Bebas Neue + Inter) y efectos al tocar
+     ══════════════════════════════════════════════════════════ */
+  .tema { --c-base:#1a3fcc; --c-fuerte:#1a3fcc; --c-hondo:#0b1b59; --c-suave:#e8ecfa; --c-linea:#dde2ee; --c-gris:#445069;
+          --salida:cubic-bezier(.23,1,.32,1); --mover:cubic-bezier(.77,0,.175,1);
+          position: relative; isolation: isolate; font-family: 'Inter', sans-serif; color: #0b1220; }
+  .tema button { -webkit-tap-highlight-color: transparent; }
+  .fondo-escudo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    background: linear-gradient(150deg, var(--c-fuerte) 0%, var(--c-hondo) 100%); }
+  .fondo-escudo i { position: absolute; right: -62px; top: -34px; width: 250px; height: 250px;
+    background: center / contain no-repeat; opacity: .17; will-change: transform; animation: tc-respira 7s ease-in-out infinite alternate; }
+  @keyframes tc-respira { to { transform: translateY(16px) rotate(-9deg) scale(1.12); } }
+
+  /* cabecera */
+  .tc-pantalla { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .tc-cab, .tc-cuerpo { width: 100%; max-width: 860px; margin: 0 auto; }
+  .tc-cab { padding: calc(18px + env(safe-area-inset-top, 0px)) 14px 12px; color: #fff; }
+  .tc-fila { display: flex; align-items: center; gap: 10px; }
+  .tc-escudo { width: 50px; height: 50px; flex-shrink: 0; object-fit: contain; border-radius: 50%; background: #fff; padding: 3px; }
+  .tc-escudo.acpf { background: var(--c-hondo); border: 2px solid #ffffff66; }
+  .tc-nombre { flex: 1; min-width: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 28px; line-height: 1; letter-spacing: 1.5px; text-transform: uppercase; }
+  .tc-nombre small { display: block; font: 600 12px 'Inter', sans-serif; letter-spacing: .6px; text-transform: none; opacity: .85; margin-top: 3px; }
+  .tc-btn-cab { flex-shrink: 0; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: #ffffff26; color: #fff; font: 700 12px 'Inter', sans-serif; cursor: pointer; }
+  .tc-acciones { display: flex; gap: 8px; margin-top: 12px; }
+  .tc-cat { flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; border: 0; border-radius: 14px;
+    background: #fff; color: var(--c-fuerte); font: 700 15px 'Inter', sans-serif; cursor: pointer; }
+  .tc-cat svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tema .btn-nueva-planilla { flex-shrink: 0; min-height: 48px; padding: 0 14px; border-radius: 14px; font: 700 13px 'Inter', sans-serif; }
+  .tc-cuerpo { padding: 0 12px 16px; }
+
+  /* pestañas y barra inferior, con la marca que se desliza */
+  .tc-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #ffffff33; padding: 4px; border-radius: 14px; margin-bottom: 14px; }
+  .tc-seg[hidden] { display: none; }
+  .tc-seg .tc-pastilla { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 11px; background: #fff; box-shadow: 0 1px 4px #0000001f; transition: transform .24s var(--mover); }
+  .tc-seg button { position: relative; min-height: 42px; border: 0; background: none; color: #fff; font: 700 14px 'Inter', sans-serif; cursor: pointer; transition: color .2s ease; }
+  .tc-seg button.active { color: var(--c-fuerte); }
+  .tc-nav { position: fixed; z-index: 150; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 860px; display: grid; grid-template-columns: repeat(4, 1fr);
+    background: #fff; border-top: 1px solid var(--c-linea); padding: 6px 6px calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 18px #0000001f; }
+  .tc-nav .tc-pastilla { position: absolute; top: 6px; left: 6px; width: calc((100% - 12px) / 4); height: 54px; border-radius: 14px; background: var(--c-fuerte); transition: transform .26s var(--mover); }
+  .tc-nav button { position: relative; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: none;
+    color: var(--c-gris); font: 700 12px 'Inter', sans-serif; cursor: pointer; border-radius: 14px; transition: color .2s ease; }
+  .tc-nav button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tc-nav button.active { color: #fff; }
+  .tc-nav button.active svg { animation: tc-salto .32s var(--salida); }
+  @keyframes tc-salto { 40% { transform: translateY(-3px) scale(1.12); } }
+
+  /* hoja de categorías */
+  .tema.tc-velo { position: fixed; isolation: auto; }
+  .tc-velo { position: fixed; inset: 0; z-index: 220; background: #0008; opacity: 0; visibility: hidden; transition: opacity .24s ease, visibility 0s linear .24s; }
+  .tc-velo.abierto { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .tc-hoja { position: absolute; left: 50%; bottom: 0; width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; background: #fff; border-radius: 24px 24px 0 0;
+    padding: 10px 14px calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 100%); transition: transform .34s cubic-bezier(.32,.72,0,1); touch-action: none; }
+  .tc-velo.abierto .tc-hoja { transform: translate(-50%, 0); }
+  .tc-asa { width: 44px; height: 5px; border-radius: 9px; background: #c8cede; margin: 0 auto 12px; }
+  .tc-hoja h4 { font: 700 15px 'Inter', sans-serif; margin-bottom: 12px; color: #0b1220; }
+  .tc-rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tc-rejilla button { min-height: 52px; border-radius: 14px; border: 2px solid #dde2ee; background: #fff; color: #0b1220; font: 700 15px 'Inter', sans-serif; cursor: pointer; }
+  .tc-rejilla button.active { border-color: var(--c-fuerte); background: var(--c-suave); color: var(--c-fuerte); }
+
+  /* contenido: títulos sobre el color, tablas y tarjetas blancas */
+  .tc-pantalla .cons-card { background: transparent; border: 0; box-shadow: none; padding: 0; margin-bottom: 18px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .tc-pantalla .cons-card h3 { margin: 0 2px 10px !important; padding: 0 !important; border: 0 !important; color: #fff; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 21px; letter-spacing: 1px; text-shadow: 0 1px 6px #0007; }
+  .tc-pantalla .cons-card > div:first-child { border-bottom: 0 !important; gap: 8px; }
+  .tc-pantalla details.cons-card { background: #fff; border-radius: 14px; padding: 12px 16px; }
+  .tc-pantalla .cons-table { background: #fff; border-radius: 14px; overflow: hidden; border-collapse: separate; border-spacing: 0; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; }
+  .tc-pantalla .cons-table th { background: #fff; color: var(--c-gris); font-size: 11px; text-transform: uppercase; padding: 10px 5px; border-bottom: 1px solid var(--c-linea); }
+  .tc-pantalla .cons-table td { background: #fff; height: 48px; padding: 6px 5px; font-size: 14px; border-bottom: 1px solid var(--c-linea); }
+  .tc-pantalla .cons-table tr:nth-child(even) td { background: #fff; }
+  .tc-pantalla .cons-table tr:last-child td { border-bottom: 0; }
+  .tc-pantalla .cons-table .rank { color: var(--c-gris); }
+  .tc-pantalla .cons-table tr.mio td { background: var(--c-suave); }
+  .tc-pantalla .cons-table tr.mio td:first-child { box-shadow: inset 4px 0 0 var(--c-base); }
+  .tc-pantalla .table-scroll { background: #fff; border-radius: 14px; }
+  .tc-pantalla .pos-table th, .tc-pantalla .pos-table td { padding-left: 2px; padding-right: 2px; }
+  .tc-pantalla .pos-table th:first-child, .tc-pantalla .pos-table td:first-child { padding-left: 7px; }
+  .pos-club { display: flex; align-items: center; gap: 7px; min-width: 0; font-weight: 700; }
+  .pos-club img { width: 26px; height: 26px; flex-shrink: 0; object-fit: contain; }
+  .pos-club span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tc-pantalla .cons-table td.pos-pts { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 22px; color: var(--c-fuerte); }
+  .tc-pantalla .pos-table th:last-child, .tc-pantalla .pos-table td:last-child { width: 36px; padding-right: 5px; }
+  .pos-table.expandida .pos-club img { display: none; }
+  .tc-pantalla .pos-table.expandida th { font-size: 10px; padding-left: 1px; padding-right: 1px; }
+  .tc-pantalla .pos-table.expandida td { font-size: 12px; padding-left: 1px; padding-right: 1px; }
+  .tc-pantalla .pos-table.expandida td.pos-pts { font-size: 18px; }
+  .tc-pantalla .pos-table.expandida th:last-child, .tc-pantalla .pos-table.expandida td:last-child { width: 32px !important; padding-right: 2px; }
+  .pos-table.expandida .col-extra { animation: tc-entra-lado .26s var(--salida); }
+  @keyframes tc-entra-lado { from { opacity: 0; transform: translateX(8px); } }
+  .tc-pantalla .btn-expandir { background: #fff; border: 0; color: var(--c-fuerte); min-height: 40px; padding: 0 14px; white-space: nowrap; font-family: 'Inter', sans-serif; }
+  .tc-pantalla .no-data { background: #fff; border-radius: 14px; color: var(--c-gris); padding: 24px 16px; font-family: 'Inter', sans-serif; }
+  .tc-pantalla .add-fixture-form { background: #fff; border-radius: 14px; }
+  .tc-pantalla .btn-mini { background: var(--c-fuerte); min-height: 34px; }
+  .tc-pantalla .btn-mini.danger { background: var(--red); }
+
+  /* fixture */
+  .tc-pantalla .fecha-toggle { min-height: 50px; background: #fff; border: 0; border-radius: 14px; color: var(--c-fuerte); font: 700 15px 'Inter', sans-serif; }
+  .tc-pantalla .fecha-toggle .fecha-arrow { font-size: 14px; transition: transform .24s var(--salida); }
+  .tc-pantalla .fecha-content.open { animation: tc-abre .28s var(--salida); }
+  .tc-pantalla .vs-card { background: #fff; border: 0; border-radius: 14px; padding: 12px 10px 4px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .tc-pantalla .vs-team-escudo { width: 44px; height: 44px; }
+  .tc-pantalla .vs-team-nombre { font: 700 13px 'Inter', sans-serif; max-width: 120px; }
+  .tc-pantalla .vs-team-nombre.vs-union { font-size: 11.5px; }
+  .tc-pantalla .vs-gol { font-size: 34px; }
+  .tc-pantalla .vs-versus-label { color: var(--c-fuerte); font-size: 14px; }
+  .tc-pantalla .vs-toggle { min-height: 42px; margin-top: 8px; color: var(--c-fuerte); font: 700 13px 'Inter', sans-serif; border-top-color: var(--c-linea); }
+  .tc-pantalla .vs-incidencias { padding-bottom: 10px; }
+  .tc-pantalla .vs-incidencias.open { animation: tc-abre .26s var(--salida); }
+  .tc-pantalla .vs-inc-row { font: 600 12.5px 'Inter', sans-serif; }
+  .tc-pantalla .table-scroll .cons-table { border-radius: 14px; }
+  .tc-pantalla .fecha-content .table-scroll { border: 1px solid var(--c-linea); }
+  @keyframes tc-abre { from { opacity: 0; transform: translateY(-8px); } }
+
+  /* carga de planilla */
+  #app.tema { min-height: 100vh; min-height: 100dvh; }
+  #app.tema > header { background: transparent; box-shadow: none; position: relative; }
+  #app.tema main { padding-top: 12px; }
+  #app.tema .card, #app.tema .submit-area { border-radius: 14px; }
+  #app.tema .card-title, #app.tema .submit-area h3, #app.tema .team-section-title { font-weight: 400; }
+  #app.tema .card-title { color: var(--c-fuerte); }
+  #app.tema .match-header { background: #fff; color: #0b1220; border-radius: 14px; padding: 14px 10px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px 8px; }
+  /* equipos a los costados y marcador al medio; los textos de ayuda ocupan todo el ancho */
+  #app.tema .match-header > div:nth-child(2) { display: contents; }
+  #app.tema #mh-info { grid-column: 1 / -1; grid-row: 1; text-align: center; }
+  #app.tema .match-header > .match-club:first-child { grid-column: 1; grid-row: 2; min-width: 0; }
+  #app.tema .match-header > .match-club:last-child { grid-column: 3; grid-row: 2; min-width: 0; }
+  #app.tema #mh-score { grid-column: 2; grid-row: 2; }
+  #app.tema .match-header > div:nth-child(2) > div:nth-child(n+3) { grid-column: 1 / -1; text-align: center; max-width: 300px !important; justify-self: center; }
+  #app.tema .match-club-name { font-size: 20px; letter-spacing: 1px; }
+  #app.tema .match-club-cat { color: var(--c-gris); opacity: 1; }
+  .mh-escudo { width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 6px; }
+  #app.tema .match-score { color: #0b1220; }
+  #app.tema .match-score-label, #app.tema #mh-info { color: var(--c-gris); opacity: 1; }
+  #app.tema .score-adj-btn { background: var(--c-suave); color: var(--c-fuerte); width: 40px; height: 32px; font-size: 16px; }
+  #app.tema #score-local, #app.tema #score-visitante { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 46px; }
+  #app.tema .team-section { background: #fff; border: 0; padding: 12px; }
+  #app.tema .team-section-title { color: var(--c-equipo, var(--c-fuerte)); font-size: 22px; border-bottom-color: var(--c-equipo, var(--gray)); }
+  #app.tema .team-total-badge { background: var(--c-equipo, var(--c-fuerte)); }
+  #app.tema .teams-grid { gap: 14px; }
+  #app.tema .card:has(> .teams-grid) { background: transparent; box-shadow: none; padding: 0 !important; }
+  #app.tema .obs-section { background: #fff; border-radius: 14px; padding: 0 14px 14px; margin-top: 14px; overflow: hidden; }
+  /* jugador: nombre arriba y cuatro botones grandes (Firmó, Gol, amarilla, roja) */
+  #app.tema .player-row { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 8px; padding: 10px 2px; margin: 0; border-radius: 0; border-bottom: 1px solid var(--c-linea); }
+  #app.tema .player-row > div:first-child { grid-column: 1 / -1; order: -2; }
+  #app.tema .player-row > .counter:nth-child(5) { order: -1; }
+  #app.tema .player-name { font-size: 15px; font-weight: 700; white-space: normal; }
+  #app.tema .counter-btn, #app.tema .jugo-btn { width: 100%; height: 48px; border-radius: 11px; font: 700 14px 'Inter', sans-serif; gap: 5px; transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+  #app.tema .counter-btn { background: #fff; border: 2px solid var(--c-linea); color: #0b1220; }
+  #app.tema .counter-btn.goal.active { background: #0b1220; border-color: #0b1220; color: #fff; }
+  #app.tema .counter-btn.yellow.active { background: var(--yellow); border-color: var(--yellow); }
+  #app.tema .counter-btn.red.active { background: var(--red); border-color: var(--red); }
+  #app.tema .jugo-btn { border: 2px solid var(--c-linea); color: var(--c-gris); }
+  #app.tema .jugo-btn.active { background: #16a34a; border-color: #16a34a; color: #fff; }
+  #app.tema .counter-val { min-width: 20px; height: 20px; border-radius: 10px; font-size: 12px; top: -7px; right: -5px; z-index: 1; animation: tc-salto .22s var(--salida); }
+  #app.tema .player-row.suspendido { grid-template-columns: 1fr auto; padding: 10px; border-radius: 10px; margin-bottom: 4px; }
+  #app.tema .player-row.suspendido > div:first-child { grid-column: auto; }
+  #app.tema .btn-submit { min-height: 52px; }
+
+  /* aviso emergente: baja desde arriba */
+  .toast { top: calc(14px + env(safe-area-inset-top, 0px)); bottom: auto; transform: translateX(-50%) translateY(-160%); width: max-content; border-radius: 14px; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* onda al tocar un botón */
+  .tc-onda { position: absolute; border-radius: 50%; background: currentColor; opacity: .25; pointer-events: none; }
+  .tc-recorte { overflow: hidden !important; }
+  .tc-relativo { position: relative !important; }
+
+  @media (max-width: 380px) { .tc-nombre { font-size: 23px; } .tc-btn-cab { padding: 0 9px; font-size: 11px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .fondo-escudo i, .tc-nav button.active svg, .tc-pantalla .fecha-content.open, .tc-pantalla .vs-incidencias.open, .pos-table.expandida .col-extra, #app.tema .counter-val { animation: none; }
+    .tc-seg .tc-pastilla, .tc-nav .tc-pastilla, .tc-hoja, .tc-velo { transition: none; }
   }
 
 </style>
@@ -1107,68 +1232,62 @@
 </div>
 
 <!-- MI CLUB (delegados) -->
-<div id="miclub-screen" class="hero-bg" style="display:none;min-height:100vh;">
-  <div class="bottom-nav-wrap">
-    <div class="club-hero" id="miclub-hero" style="position:relative;background:none;">
-      <img class="club-hero-escudo" id="miclub-escudo" src="./logo2.png" alt="">
-      <span class="club-hero-nombre" id="miclub-nombre">Mi Club</span>
-      <button class="logout-btn" style="position:absolute;top:14px;right:16px;" onclick="doLogout()">Cerrar sesión</button>
+<div id="miclub-screen" class="tema tc-pantalla" style="display:none;">
+  <div class="fondo-escudo" aria-hidden="true"><i></i></div>
+  <div class="tc-cab">
+    <div class="tc-fila">
+      <img class="tc-escudo" id="miclub-escudo" src="./logo.png" alt="">
+      <h1 class="tc-nombre"><span id="miclub-nombre">Mi Club</span><small>Delegado</small></h1>
+      <button type="button" class="tc-btn-cab" onclick="doLogout()">Cerrar sesión</button>
     </div>
-    <div style="display:flex;gap:8px;padding:6px 16px 8px;overflow-x:auto;">
-      <button class="stab active" onclick="selectMiClubSec(this,'posiciones')">🏆 Posiciones</button>
-      <button class="stab" onclick="selectMiClubSec(this,'fixture')">📅 Fixture</button>
-      <button class="stab" onclick="selectMiClubSec(this,'suspendidos')">🚫 Suspendidos</button>
-      <button class="stab" onclick="selectMiClubSec(this,'amarillas')">🟨 Amarillas</button>
-      <button class="stab" onclick="selectMiClubSec(this,'goleadores')">⚽ Goleadores</button>
-      <button class="stab" onclick="selectMiClubSec(this,'plantel')">👥 Plantel</button>
+    <div class="tc-acciones">
+      <button type="button" class="tc-cat" id="miclub-cat" onclick="abrirCategorias('miclub')"><span>Primera</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
-    <div id="miclub-content" style="padding:16px;">
+  </div>
+  <div class="tc-cuerpo">
+    <div class="tc-seg" id="miclub-seg" hidden></div>
+    <div id="miclub-content">
       <div class="no-data">Cargando...</div>
     </div>
-    <!-- Botones armados dinámicamente en doLogin() según las categorías del perfil -->
-    <nav class="bottom-nav" id="miclub-bottom-nav"></nav>
   </div>
+  <nav class="tc-nav" id="miclub-nav"></nav>
 </div>
 
 <!-- ADMIN HOME -->
-<div id="admin-home" class="hero-bg" style="display:none;min-height:100vh;">
-  <div class="bottom-nav-wrap">
-    <div class="admin-header">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <img src="./logo2.png" alt="ACPF" style="height:32px;width:auto;filter:brightness(0) invert(1);">
-        <span style="color:white;font-family:Arial,sans-serif;font-weight:700;font-size:15px;">Panel ACPF</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button class="btn-nueva-planilla" onclick="mostrarWizard()">+ Cargar Planilla</button>
-        <button class="logout-btn" onclick="doLogout()">Cerrar sesión</button>
-      </div>
+<div id="admin-home" class="tema tc-pantalla" style="display:none;">
+  <div class="fondo-escudo" aria-hidden="true"><i></i></div>
+  <div class="tc-cab">
+    <div class="tc-fila">
+      <img class="tc-escudo acpf" src="./logo2.png" alt="ACPF">
+      <h1 class="tc-nombre">Panel ACPF<small>Administrador</small></h1>
+      <button type="button" class="tc-btn-cab" onclick="doLogout()">Cerrar sesión</button>
     </div>
-    <div style="display:flex;gap:8px;padding:14px 16px 8px;overflow-x:auto;">
-      <button class="stab active" onclick="selectAdminSec(this,'posiciones')">🏆 Posiciones</button>
-      <button class="stab" onclick="selectAdminSec(this,'fixture')">📅 Fixture</button>
-      <button class="stab" onclick="selectAdminSec(this,'sanciones')">🚫 Suspensiones</button>
-      <button class="stab" onclick="selectAdminSec(this,'amarillas')">🟨 Amarillas</button>
-      <button class="stab" onclick="selectAdminSec(this,'goleadores')">⚽ Goleadores</button>
-      <button class="stab" onclick="selectAdminSec(this,'jugadores')">👥 Jugadores</button>
+    <div class="tc-acciones">
+      <button type="button" class="tc-cat" id="admin-cat" onclick="abrirCategorias('admin')"><span>Primera</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" class="btn-nueva-planilla" onclick="mostrarWizard()">+ Cargar Planilla</button>
     </div>
-    <div id="admin-content" style="padding:16px;">
+  </div>
+  <div class="tc-cuerpo">
+    <div class="tc-seg" id="admin-seg" hidden></div>
+    <div id="admin-content">
       <div class="no-data">Cargando...</div>
     </div>
-    <nav class="bottom-nav">
-      <button class="bn-item active" onclick="selectAdminCat(this,'Primera')">Primera</button>
-      <button class="bn-item" onclick="selectAdminCat(this,'Reserva')">Reserva</button>
-      <button class="bn-item" onclick="selectAdminCat(this,'Sub-20')">Sub-20</button>
-      <button class="bn-item" onclick="selectAdminCat(this,'Cadetes')">Cadetes</button>
-      <button class="bn-item" onclick="selectAdminCat(this,'Veteranos +45')">+45</button>
-      <button class="bn-item" onclick="selectAdminCat(this,'Veteranos +35')">+35</button>
-      <button class="bn-item" onclick="selectAdminCat(this,'Veteranos +55')">+55</button>
-      <button class="bn-item" onclick="selectAdminCat(this,'Femenino')">Femenino</button>
-    </nav>
+  </div>
+  <nav class="tc-nav" id="admin-nav"></nav>
+</div>
+
+<!-- HOJA DE CATEGORÍAS -->
+<div class="tema tc-velo" id="velo-categorias" onclick="if (event.target === this) cerrarCategorias()">
+  <div class="tc-hoja" id="hoja-categorias" role="dialog" aria-label="Elegí la categoría">
+    <div class="tc-asa"></div>
+    <h4>Elegí la categoría</h4>
+    <div class="tc-rejilla" id="rejilla-categorias"></div>
   </div>
 </div>
 
 <!-- APP -->
-<div id="app">
+<div id="app" class="tema">
+  <div class="fondo-escudo" aria-hidden="true"><i></i></div>
   <header>
     <div style="display:flex;align-items:center;gap:14px;">
       <div class="header-logo"><img src="./logo2.png" alt="ACPF" style="height:36px;width:auto;object-fit:contain;filter:brightness(0) invert(1);"></div>
@@ -1271,6 +1390,7 @@
       <!-- Match header -->
       <div class="match-header" id="match-header">
         <div class="match-club">
+          <img class="mh-escudo" id="mh-local-escudo" src="./logo.png" alt="">
           <div class="match-club-name" id="mh-local">–</div>
           <div class="match-club-cat">Local</div>
         </div>
@@ -1290,11 +1410,12 @@
             </div>
           </div>
           <div class="match-score-label">Goles — tocá +/- para corregir goles en contra</div>
-          <div style="font-size:10px;color:rgba(255,255,255,0.5);max-width:220px;margin:4px auto 0;line-height:1.35;">
+          <div style="font-size:10px;color:#6b7280;max-width:220px;margin:4px auto 0;line-height:1.35;">
             ⚠️ Un gol en contra <b>no se carga</b> como gol de ningún jugador: sumalo acá con el botón ＋ del equipo que lo recibe.
           </div>
         </div>
         <div class="match-club">
+          <img class="mh-escudo" id="mh-visitante-escudo" src="./logo.png" alt="">
           <div class="match-club-name" id="mh-visitante">–</div>
           <div class="match-club-cat">Visitante</div>
         </div>
@@ -1518,29 +1639,20 @@ async function doLogin() {
 
   if (perfil.rol === "admin") {
     document.getElementById("admin-home").style.display = "block";
-    selectAdminCat(document.querySelector("#admin-home .bn-item"), "Primera");
+    aplicarColores(document.getElementById("admin-home"), "#1a3fcc", "./logo2.png");
+    iniciarZona("admin", "Primera");
   } else {
     const club = clubesCache[perfil.club_id] || "Mi Club";
     document.getElementById("miclub-nombre").textContent = club;
     const v = CLUBES_VISUAL[club];
-    if (v) document.getElementById("miclub-escudo").src = v.logo;
-    const color = clubColor(club);
-    // Degradado que se disuelve hacia abajo, para que no corte feo contra el fondo.
-    const gradiente = `linear-gradient(180deg, ${color}f0 0%, ${color}c0 35%, ${color}40 70%, transparent 100%)`;
-    document.getElementById("miclub-hero").style.background = gradiente;
-    document.getElementById("miclub-bottom-nav").style.background =
-      `linear-gradient(135deg, ${color}cc 0%, rgba(13,23,48,0.7) 100%)`;
+    document.getElementById("miclub-escudo").src = v ? v.logo : "./logo.png";
+    // Toda la pantalla toma el color del club, con su escudo de fondo.
+    aplicarColores(document.getElementById("miclub-screen"), clubColor(club), v ? v.logo : "./logo2.png");
 
-    // El nav de categorías de este delegado se arma según su perfil: solo
-    // sus categorías asignadas (ej. una encargada femenina ve únicamente
-    // "Femenino", nunca las categorías de varones del resto del club).
-    const catsPerfil = categoriasVisiblesPerfil(perfil);
-    const nav = document.getElementById("miclub-bottom-nav");
-    nav.innerHTML = catsPerfil.map((cat, i) =>
-      `<button class="bn-item${i === 0 ? " active" : ""}" onclick="selectMiClubCat(this,'${cat}')">${esc(categoriaLabelCorto(cat))}</button>`
-    ).join("");
+    // Las categorías de este delegado salen de su perfil: solo las que tiene
+    // asignadas (ej. una encargada femenina ve únicamente "Femenino").
     document.getElementById("miclub-screen").style.display = "block";
-    selectMiClubCat(document.querySelector("#miclub-screen .bn-item"), catsPerfil[0]);
+    iniciarZona("miclub", categoriasVisiblesPerfil(perfil)[0]);
   }
 }
 
@@ -1572,8 +1684,7 @@ async function doLogout() {
   // (evita quedar pegado en la última sección que se miró).
   miClubSecActual = "posiciones";
   adminSecActual = "posiciones";
-  [document.querySelectorAll("#miclub-screen .stab"), document.querySelectorAll("#admin-home .stab")]
-    .forEach(grupo => grupo.forEach((b, i) => b.classList.toggle("active", i === 0)));
+  cerrarCategorias();
 }
 
 // ══════════════════════════════════
@@ -1628,6 +1739,7 @@ function goToStep1() {
   document.getElementById("step-2").style.display = "none";
   document.getElementById("success-screen").style.display = "none";
   setDot(1);
+  vestirPlanilla();
 }
 
 async function goToStep2() {
@@ -1706,8 +1818,10 @@ function buildMatchHeader(localId, visitanteId, cat) {
   document.getElementById("mh-local").textContent = nombreLocal;
   document.getElementById("mh-visitante").textContent = nombreVisitante;
   document.getElementById("mh-info").textContent = `Fecha ${fechaNum}  ·  ${cat}`;
-  document.getElementById("match-header").style.background =
-    `linear-gradient(135deg, ${clubColor(nombreLocal)} 0%, ${clubColor(nombreVisitante)} 100%)`;
+  document.getElementById("mh-local-escudo").src = CLUBES_VISUAL[nombreLocal]?.logo || "./logo.png";
+  document.getElementById("mh-visitante-escudo").src = CLUBES_VISUAL[nombreVisitante]?.logo || "./logo.png";
+  // El fondo mezcla los colores de los dos equipos.
+  vestirPlanilla(nombreLocal, nombreVisitante);
   document.getElementById("score-local").textContent = "0";
   document.getElementById("score-local").dataset.extra = "0";
   document.getElementById("score-visitante").textContent = "0";
@@ -1739,7 +1853,7 @@ function adjustScore(equipo, delta) {
   if (golesJugadores + extra < 0) return;
   el.dataset.extra = extra;
   updateScore();
-  if (delta > 0) showToast(`+1 gol en contra sumado a ${equipo === "local" ? document.getElementById("club-local").value : document.getElementById("club-visitante").value}`, "success");
+  if (delta > 0) showToast(`+1 gol en contra sumado a ${clubesCache[state[equipo].club] || "el equipo"}`, "success");
 }
 
 // ══════════════════════════════════
@@ -1796,6 +1910,7 @@ async function buildTeamSection(clubId, team, cat) {
   const div = document.createElement("div");
   div.className = "team-section";
   div.id = `team-section-${team}`;
+  div.style.setProperty("--c-equipo", colorOscuro(clubColor(club)));
 
   div.innerHTML = `
     <div class="team-section-title">
@@ -1803,13 +1918,6 @@ async function buildTeamSection(clubId, team, cat) {
       <span class="team-total-badge" id="total-${team}">⚽ 0</span>
     </div>
     ${cat === "Cadetes" ? `<div class="cadetes-badge">📋 Categoría Cadetes – podés agregar jugadores</div>` : ""}
-    <div style="display:grid;grid-template-columns:1fr 36px 36px 36px 36px;gap:6px;padding:2px 6px 4px;margin-bottom:2px;">
-      <div style="font-size:10px;color:#9ca3af;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Jugador</div>
-      <div style="font-size:9px;color:#9ca3af;text-align:center;">⚽</div>
-      <div style="font-size:9px;color:#9ca3af;text-align:center;">🟨</div>
-      <div style="font-size:9px;color:#9ca3af;text-align:center;">🟥</div>
-      <div style="font-size:9px;color:#18b85a;text-align:center;font-weight:700;">✓FIRMÓ</div>
-    </div>
     <div id="players-${team}"></div>
     ${cat === "Cadetes" ? `
     <div class="add-player-row">
@@ -1868,7 +1976,7 @@ function renderPlayerRow(container, player, idx, team, otrosClubes) {
       <div class="counter">
         <button class="counter-btn goal goal-btn" title="Goles"
           data-team="${team}" data-id="${id}" data-val="0"
-          onclick="cycle(this, 'goal', '${team}')">⚽</button>
+          onclick="cycle(this, 'goal', '${team}')">⚽ Gol</button>
         <span class="counter-val" id="gv-${id}" style="display:none">0</span>
       </div>
       <div class="counter">
@@ -1885,7 +1993,7 @@ function renderPlayerRow(container, player, idx, team, otrosClubes) {
       <div class="counter">
         <button class="jugo-btn" title="¿Firmó?"
           data-id="${id}" data-jugo="0"
-          onclick="toggleJugo(this)">✓</button>
+          onclick="toggleJugo(this)">✓ Firmó</button>
       </div>
     `;
   }
@@ -2454,14 +2562,14 @@ async function renderConsultas() {
   }
 }
 
-function renderPosiciones(pos, cat) {
+function renderPosiciones(pos, cat, destacado) {
   if (!pos.length) return `<div class="no-data">Sin datos para ${esc(cat)} todavía.</div>`;
   const tabla = pos.map(r => ({ ...r, dg: r.gf - r.gc }))
     .sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf || a.club.localeCompare(b.club, "es"));
   return `
 <div class="cons-card">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;border-bottom:2px solid #e8ecff;padding-bottom:8px;">
-    <h3 style="margin:0;border:none;padding:0;">🏆 Tabla de Posiciones — ${esc(cat)}</h3>
+    <h3 style="margin:0;border:none;padding:0;">Tabla de Posiciones — ${esc(cat)}</h3>
     <button class="btn-expandir" onclick="const t=this.closest('.cons-card').querySelector('table'); t.classList.toggle('expandida'); this.textContent = t.classList.contains('expandida') ? '▲ Menos' : '▼ Más detalle';">▼ Más detalle</button>
   </div>
   <table class="cons-table pos-table" style="width:100%;table-layout:fixed;">
@@ -2474,13 +2582,13 @@ function renderPosiciones(pos, cat) {
       <th style="width:22px;text-align:center;" title="Perdidos">P</th>
       <th class="col-extra" style="width:26px;text-align:center;" title="Goles a favor">GF</th>
       <th class="col-extra" style="width:26px;text-align:center;" title="Goles en contra">GC</th>
-      <th style="width:30px;text-align:center;" title="Diferencia de goles">DG</th>
+      <th style="width:36px;text-align:center;" title="Diferencia de goles">DG</th>
     </tr></thead>
     <tbody>
       ${tabla.map((r, i) => `
-      <tr>
+      <tr class="${r.club === destacado ? "mio" : ""}">
         <td class="rank">${i+1}</td>
-        <td style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.club)}</td>
+        <td style="overflow:hidden;"><div class="pos-club"><img src="${CLUBES_VISUAL[r.club]?.logo || "./logo.png"}" alt="" onerror="this.style.display='none'"><span>${esc(r.club)}</span></div></td>
         <td class="pos-pts" style="text-align:center;">${r.pts}</td>
         <td class="col-extra" style="text-align:center;">${r.pj}</td>
         <td style="text-align:center;">${r.g}</td>
@@ -2499,7 +2607,7 @@ function renderGoleadores(gol, cat) {
   if (!gol.length) return `<div class="no-data">Sin goleadores en ${esc(cat)} todavía.</div>`;
   return `
 <div class="cons-card">
-  <h3>⚽ Goleadores — ${esc(cat)}</h3>
+  <h3>Goleadores — ${esc(cat)}</h3>
   <table class="cons-table" style="width:100%;">
     <thead><tr>
       <th style="width:28px;">#</th><th>Jugador</th><th>Club</th><th style="width:52px;text-align:center;">⚽</th>
@@ -2521,7 +2629,7 @@ function renderSuspendidos(susp, cat) {
   if (!susp.length) return `<div class="no-data" style="color:#2a9d2a">✅ Sin suspendidos en ${esc(cat)}.</div>`;
   return `
 <div class="cons-card">
-  <h3>🚫 Suspendidos — ${esc(cat)}</h3>
+  <h3>Suspendidos — ${esc(cat)}</h3>
   <table class="cons-table" style="width:100%;">
     <thead><tr>
       <th>Jugador</th><th>Club</th><th style="width:60px;">Tipo</th>
@@ -2542,18 +2650,6 @@ function renderSuspendidos(susp, cat) {
 // MI CLUB (delegados — solo lectura, solo su club)
 // ══════════════════════════════════
 let miClubCatActual = "Primera";
-function selectMiClubCat(btn, cat) {
-  document.querySelectorAll("#miclub-screen .bn-item:not(.bn-exit)").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  miClubCatActual = cat;
-  renderMiClub();
-}
-function selectMiClubSec(btn, sec) {
-  document.querySelectorAll("#miclub-screen .stab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  miClubSecActual = sec;
-  renderMiClub();
-}
 
 // ══════════════════════════════════
 // FIXTURE (compartido: admin editable / delegado solo lectura)
@@ -2626,7 +2722,7 @@ async function renderFixture(cat, editable) {
   if (error) { console.error(error); return `<div class="no-data">Error al cargar el fixture.</div>`; }
   const rows = data || [];
 
-  let html = `<div class="cons-card"><h3>📅 Fixture — ${esc(cat)}</h3>`;
+  let html = `<div class="cons-card"><h3>Fixture — ${esc(cat)}</h3>`;
 
   if (editable) {
     const nombresOrdenados = Object.keys(clubesPorNombre).sort((a, b) => a.localeCompare(b, "es"));
@@ -2682,7 +2778,7 @@ async function renderFixture(cat, editable) {
       return `
       <div class="fecha-group">
         <button class="fecha-toggle" onclick="toggleFechaGroup(this)">
-          <span>📅 Fecha ${fecha}</span><span class="fecha-arrow">▸</span>
+          <span>Fecha ${fecha}</span><span class="fecha-arrow">▸</span>
         </button>
         <div class="fecha-content">${cards}</div>
       </div>`;
@@ -2716,7 +2812,7 @@ async function renderFixture(cat, editable) {
     return `
     <div class="fecha-group">
       <button class="fecha-toggle" onclick="toggleFechaGroup(this)">
-        <span>📅 Fecha ${fecha}</span><span class="fecha-arrow">▸</span>
+        <span>Fecha ${fecha}</span><span class="fecha-arrow">▸</span>
       </button>
       <div class="fecha-content">
         <div class="table-scroll"><table class="cons-table" style="min-width:380px;">
@@ -2818,11 +2914,11 @@ async function renderSanciones(editable) {
     formulario = formularioSancionManual();
   }
   if (!rows.length) {
-    return `${formulario}<div class="cons-card"><h3>🚫 Suspensiones — todas las categorías</h3><div class="no-data">Sin sanciones registradas.</div></div>`;
+    return `${formulario}<div class="cons-card"><h3>Suspensiones — todas las categorías</h3><div class="no-data">Sin sanciones registradas.</div></div>`;
   }
   return `${formulario}
   <div class="cons-card">
-    <h3>🚫 Suspensiones — todas las categorías</h3>
+    <h3>Suspensiones — todas las categorías</h3>
     <div class="table-scroll"><table class="cons-table" style="min-width:620px;">
       <thead><tr><th>Jugador</th><th>Club</th><th>Categoría</th><th>Tipo</th><th style="text-align:center;">Fechas</th><th style="text-align:center;">Faltan</th><th>Estado</th>${editable ? "<th></th>" : ""}</tr></thead>
       <tbody>
@@ -3000,19 +3096,6 @@ async function eliminarSancion(id) {
 // ══════════════════════════════════
 let adminCatActual = "Primera";
 let adminSecActual = "posiciones";
-function selectAdminCat(btn, cat) {
-  document.querySelectorAll("#admin-home .bn-item:not(.bn-exit)").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  adminCatActual = cat;
-  renderAdminContent();
-}
-function selectAdminSec(btn, sec) {
-  document.querySelectorAll("#admin-home .stab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  adminSecActual = sec;
-  renderAdminContent();
-}
-
 async function renderAdminContent() {
   const cont = document.getElementById("admin-content");
   if (!cont) return;
@@ -3081,7 +3164,7 @@ async function renderJugadoresAdmin(cat) {
 
   return `
   <div class="cons-card">
-    <h3>👥 Jugadores — ${esc(cat)}</h3>
+    <h3>Jugadores — ${esc(cat)}</h3>
     <div class="add-fixture-form">
       <select id="jug-club-select" onchange="cambiarClubJugadores(this.value)">${opciones}</select>
     </div>
@@ -3171,9 +3254,9 @@ async function renderAmarillasAdmin(cat) {
     return partes.join(", ");
   };
   if (!amarillas.length) {
-    return `<div class="cons-card"><h3>🟨 Amarillas — ${esc(cat)}</h3><div class="no-data">Sin amarillas en ${esc(cat)}.</div></div>`;
+    return `<div class="cons-card"><h3>Amarillas — ${esc(cat)}</h3><div class="no-data">Sin amarillas en ${esc(cat)}.</div></div>`;
   }
-  return `<div class="cons-card"><h3>🟨 Amarillas — ${esc(cat)}</h3>
+  return `<div class="cons-card"><h3>Amarillas — ${esc(cat)}</h3>
     <div class="table-scroll"><table class="cons-table" style="min-width:480px;">
     <thead><tr><th>Jugador</th><th>Club</th><th style="width:56px;text-align:center;" title="Amarillas en esta categoría">${esc(cat)}</th><th style="width:56px;text-align:center;" title="Acumulado en todas las categorías">Total</th><th style="width:80px;text-align:center;">Estado</th></tr></thead>
     <tbody>${amarillas.map(r => { const otras = otrasCatsDe(r); return `<tr>
@@ -3200,7 +3283,7 @@ async function renderMiClub() {
 
   if (sec === "posiciones") {
     const { data, error } = await sb.from("vista_posiciones").select("*").eq("categoria", cat);
-    cont.innerHTML = error ? `<div class="no-data">Error al cargar datos.</div>` : renderPosiciones(data || [], cat);
+    cont.innerHTML = error ? `<div class="no-data">Error al cargar datos.</div>` : renderPosiciones(data || [], cat, clubesCache[clubId]);
     return;
   }
   if (sec === "goleadores") {
@@ -3221,11 +3304,11 @@ async function renderMiClub() {
       faltan: Math.max(0, s.fechas_a_cumplir - (s.fechas_cumplidas || 0))
     }));
     cont.innerHTML = susp.length ? `
-      <div class="cons-card"><h3>🚫 Suspendidos vigentes — ${esc(cat)}</h3>
+      <div class="cons-card"><h3>Suspendidos vigentes — ${esc(cat)}</h3>
       <table class="cons-table" style="width:100%;"><thead><tr><th>Jugador</th><th style="width:60px;">Tipo</th><th style="width:72px;text-align:center;">Faltan</th></tr></thead>
       <tbody>${susp.map(r => `<tr><td style="font-weight:600">${esc(r.jugador)}</td><td>${esc(r.tipo)}</td>
         <td style="font-weight:700;color:#e03030;text-align:center;">${r.faltan} de ${r.fechas}</td></tr>`).join("")}</tbody></table></div>`
-      : `<div class="cons-card"><h3>🚫 Suspendidos — ${esc(cat)}</h3><div class="no-data" style="color:#2a9d2a;padding:16px;">✅ Sin suspendidos.</div></div>`;
+      : `<div class="cons-card"><h3>Suspendidos — ${esc(cat)}</h3><div class="no-data" style="color:#2a9d2a;padding:16px;">✅ Sin suspendidos.</div></div>`;
     return;
   }
   if (sec === "amarillas") {
@@ -3243,7 +3326,7 @@ async function renderMiClub() {
       }
       return partes.join(", ");
     };
-    cont.innerHTML = `<div class="cons-card"><h3>🟨 Amarillas — ${esc(cat)}</h3>
+    cont.innerHTML = `<div class="cons-card"><h3>Amarillas — ${esc(cat)}</h3>
       ${amarillas.length ? `<table class="cons-table" style="width:100%;"><thead><tr><th>Jugador</th><th style="width:56px;text-align:center;" title="Amarillas en esta categoría">${esc(cat)}</th><th style="width:56px;text-align:center;" title="Acumulado en todas las categorías">Total</th><th style="width:80px;text-align:center;">Estado</th></tr></thead>
       <tbody>${amarillas.map(r => { const otras = otrasCatsDe(r); return `<tr><td style="font-weight:600">${esc(r.nombre)}${otras ? ` <span style="font-weight:400;color:#888;font-size:11px;">(+ en ${esc(otras)})</span>` : ""}</td>
         <td style="text-align:center;font-weight:700;">${r[colActual]}</td>
@@ -3271,7 +3354,7 @@ async function renderMiClub() {
     });
 
     cont.innerHTML = `<div class="cons-card">
-      <h3>👥 Plantel — ${esc(cat)} (${plantel.length})</h3>
+      <h3>Plantel — ${esc(cat)} (${plantel.length})</h3>
       ${plantel.length ? `<table class="cons-table" style="width:100%;table-layout:fixed;">
       <thead><tr>
         <th style="width:22px;">#</th><th>Jugador</th>
@@ -3296,6 +3379,209 @@ async function renderMiClub() {
     return;
   }
 }
+
+// ══════════════════════════════════
+// APARIENCIA Y NAVEGACIÓN (estilo móvil)
+// ══════════════════════════════════
+const ICONOS_NAV = {
+  tabla: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
+  fixture: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+  sanciones: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="11" height="16" rx="2" transform="rotate(-8 10 11)"/><path d="M19 7l1 13-9 1"/></svg>',
+  plantel: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>'
+};
+ICONOS_NAV.jugadores = ICONOS_NAV.plantel;
+
+// Cuatro botones abajo; Goleadores y Amarillas van como pestañas dentro de su grupo.
+const SECCIONES_APP = {
+  miclub: [
+    { id: "tabla", label: "Tabla", subs: [["posiciones", "Posiciones"], ["goleadores", "Goleadores"]] },
+    { id: "fixture", label: "Fixture", subs: [["fixture"]] },
+    { id: "sanciones", label: "Sanciones", subs: [["suspendidos", "Suspendidos"], ["amarillas", "Amarillas"]] },
+    { id: "plantel", label: "Plantel", subs: [["plantel"]] }
+  ],
+  admin: [
+    { id: "tabla", label: "Tabla", subs: [["posiciones", "Posiciones"], ["goleadores", "Goleadores"]] },
+    { id: "fixture", label: "Fixture", subs: [["fixture"]] },
+    { id: "sanciones", label: "Sanciones", subs: [["sanciones", "Suspensiones"], ["amarillas", "Amarillas"]] },
+    { id: "jugadores", label: "Jugadores", subs: [["jugadores"]] }
+  ]
+};
+
+const ZONAS = {
+  miclub: {
+    sec: () => miClubSecActual, ponerSec: s => { miClubSecActual = s; },
+    cat: () => miClubCatActual, ponerCat: c => { miClubCatActual = c; },
+    categorias: () => categoriasVisiblesPerfil(currentPerfil), render: () => renderMiClub()
+  },
+  admin: {
+    sec: () => adminSecActual, ponerSec: s => { adminSecActual = s; },
+    cat: () => adminCatActual, ponerCat: c => { adminCatActual = c; },
+    categorias: () => CATEGORIAS, render: () => renderAdminContent()
+  }
+};
+
+const sinMovimiento = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CURVA = "cubic-bezier(.23,1,.32,1)";
+
+// ── Colores del club ──
+function mezclarColor(hex, con, p) {
+  const a = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const b = [1, 3, 5].map(i => parseInt(con.slice(i, i + 2), 16));
+  return "#" + a.map((v, i) => Math.round(v * (1 - p) + b[i] * p).toString(16).padStart(2, "0")).join("");
+}
+// Oscurece el color del club hasta que el texto blanco se lea bien encima.
+function colorOscuro(hex) {
+  const luz = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+    .map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    .reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+  let c = hex;
+  for (let i = 0; i < 40 && 1.05 / (luz(c) + 0.05) < 5.2; i++) c = mezclarColor(c, "#000000", 0.06);
+  return c;
+}
+function aplicarColores(el, base, logo) {
+  const fuerte = colorOscuro(base);
+  el.style.setProperty("--c-base", base);
+  el.style.setProperty("--c-fuerte", fuerte);
+  el.style.setProperty("--c-hondo", mezclarColor(fuerte, "#000000", 0.55));
+  el.style.setProperty("--c-suave", mezclarColor(base, "#ffffff", 0.86));
+  const fondo = el.querySelector(":scope > .fondo-escudo");
+  if (fondo) {
+    fondo.style.background = "";
+    fondo.querySelector("i").style.backgroundImage = logo ? `url("${logo}")` : "none";
+  }
+}
+// Carga de planilla: azul ACPF en el paso 1; mezcla de los dos equipos en el paso 2.
+function vestirPlanilla(local, visitante) {
+  const app = document.getElementById("app");
+  if (!local) { aplicarColores(app, "#1a3fcc", "./logo2.png"); return; }
+  aplicarColores(app, clubColor(local), null);
+  const a = colorOscuro(clubColor(local)), b = colorOscuro(clubColor(visitante));
+  app.querySelector(":scope > .fondo-escudo").style.background =
+    `linear-gradient(115deg, ${a} 0%, ${a} 35%, ${b} 75%, ${b} 100%)`;
+}
+
+// ── Secciones ──
+const grupoDe = (zona, sec) => SECCIONES_APP[zona].find(g => g.subs.some(s => s[0] === sec));
+
+function pintarNavegacion(zona) {
+  const grupos = SECCIONES_APP[zona], sec = ZONAS[zona].sec(), actual = grupoDe(zona, sec);
+  const nav = document.getElementById(`${zona}-nav`);
+  if (!nav.children.length) {
+    nav.innerHTML = `<span class="tc-pastilla"></span>` + grupos.map(g =>
+      `<button type="button" data-grupo="${g.id}" onclick="irAGrupo('${zona}','${g.id}')">${ICONOS_NAV[g.id]}<span>${g.label}</span></button>`).join("");
+  }
+  nav.querySelector(".tc-pastilla").style.transform = `translateX(${grupos.indexOf(actual) * 100}%)`;
+  nav.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.grupo === actual.id));
+
+  const seg = document.getElementById(`${zona}-seg`);
+  seg.hidden = actual.subs.length < 2;
+  if (seg.hidden) { seg.innerHTML = ""; seg.dataset.grupo = ""; return; }
+  if (seg.dataset.grupo !== actual.id) {
+    seg.dataset.grupo = actual.id;
+    seg.innerHTML = `<span class="tc-pastilla"></span>` + actual.subs.map(s =>
+      `<button type="button" data-sec="${s[0]}" onclick="irASeccion('${zona}','${s[0]}')">${s[1]}</button>`).join("");
+  }
+  seg.querySelector(".tc-pastilla").style.transform = `translateX(${actual.subs.findIndex(s => s[0] === sec) * 100}%)`;
+  seg.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.sec === sec));
+}
+function irASeccion(zona, sec) {
+  if (ZONAS[zona].sec() === sec) return;
+  ZONAS[zona].ponerSec(sec);
+  pintarNavegacion(zona);
+  window.scrollTo(0, 0);
+  ZONAS[zona].render();
+}
+function irAGrupo(zona, id) {
+  if (grupoDe(zona, ZONAS[zona].sec()).id === id) return;
+  irASeccion(zona, SECCIONES_APP[zona].find(g => g.id === id).subs[0][0]);
+}
+function ponerEtiquetaCategoria(zona) {
+  document.querySelector(`#${zona}-cat span`).textContent = ZONAS[zona].cat();
+}
+// Se llama al ingresar.
+function iniciarZona(zona, categoria) {
+  ZONAS[zona].ponerCat(categoria);
+  ponerEtiquetaCategoria(zona);
+  document.getElementById(`${zona}-seg`).dataset.grupo = "";
+  pintarNavegacion(zona);
+  ZONAS[zona].render();
+}
+
+// ── Hoja de categorías ──
+function abrirCategorias(zona) {
+  const velo = document.getElementById("velo-categorias");
+  const pantalla = document.getElementById(zona === "admin" ? "admin-home" : "miclub-screen");
+  ["--c-fuerte", "--c-suave"].forEach(v => velo.style.setProperty(v, pantalla.style.getPropertyValue(v)));
+  document.getElementById("rejilla-categorias").innerHTML = ZONAS[zona].categorias().map(c =>
+    `<button type="button" class="${c === ZONAS[zona].cat() ? "active" : ""}" data-cat="${esc(c)}" onclick="elegirCategoria('${zona}', this.dataset.cat)">${esc(c)}</button>`).join("");
+  velo.classList.add("abierto");
+}
+function cerrarCategorias() {
+  document.getElementById("velo-categorias").classList.remove("abierto");
+  document.getElementById("hoja-categorias").style.cssText = "";
+}
+function elegirCategoria(zona, categoria) {
+  cerrarCategorias();
+  if (categoria === ZONAS[zona].cat()) return;
+  ZONAS[zona].ponerCat(categoria);
+  ponerEtiquetaCategoria(zona);
+  ZONAS[zona].render();
+}
+// La hoja también se cierra arrastrándola hacia abajo.
+(function () {
+  const hoja = document.getElementById("hoja-categorias");
+  let y0 = null, t0 = 0, dy = 0;
+  hoja.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    y0 = e.clientY; t0 = performance.now(); dy = 0;
+    hoja.setPointerCapture(e.pointerId); hoja.style.transition = "none";
+  });
+  hoja.addEventListener("pointermove", e => {
+    if (y0 === null) return;
+    const d = e.clientY - y0; dy = d > 0 ? d : d / 6;
+    hoja.style.transform = `translate(-50%, ${dy}px)`;
+  });
+  const soltar = () => {
+    if (y0 === null) return;
+    y0 = null; hoja.style.transition = "";
+    if (dy > 110 || dy / (performance.now() - t0) > 0.35) cerrarCategorias(); else hoja.style.transform = "";
+  };
+  hoja.addEventListener("pointerup", soltar);
+  hoja.addEventListener("pointercancel", soltar);
+})();
+
+// ── Entrada del contenido: fundido y filas en cascada ──
+function animarContenido(cont) {
+  const primero = cont.firstElementChild;
+  if (sinMovimiento() || !primero || primero.textContent.trim() === "Cargando...") return;
+  cont.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: CURVA });
+  cont.querySelectorAll("tbody tr, .vs-card, .fecha-group").forEach((f, i) =>
+    f.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+      { duration: 260, delay: Math.min(i, 10) * 35, easing: CURVA, fill: "backwards" }));
+}
+["miclub-content", "admin-content"].forEach(id => {
+  const cont = document.getElementById(id);
+  new MutationObserver(() => animarContenido(cont)).observe(cont, { childList: true });
+});
+
+// ── Onda al tocar un botón ──
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest("button");
+  if (!b || b.disabled || sinMovimiento()) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+  const onda = document.createElement("span");
+  onda.className = "tc-onda";
+  onda.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px;`;
+  if (getComputedStyle(b).position === "static") b.classList.add("tc-relativo");
+  b.classList.add("tc-recorte");
+  b.appendChild(onda);
+  const fin = () => {
+    onda.remove();
+    if (!b.querySelector(".tc-onda")) b.classList.remove("tc-recorte", "tc-relativo");
+  };
+  onda.animate([{ transform: "scale(.15)", opacity: 0.3 }, { transform: "scale(1)", opacity: 0 }], { duration: 520, easing: CURVA }).onfinish = fin;
+  setTimeout(fin, 700);
+});
 
 // ══════════════════════════════════
 // PWA — Service Worker (permite instalar la app y que se actualice
