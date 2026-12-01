@@ -1042,6 +1042,29 @@
   .tc-rejilla button { min-height: 52px; border-radius: 14px; border: 2px solid #dde2ee; background: #fff; color: #0b1220; font: 700 15px 'Inter', sans-serif; cursor: pointer; }
   .tc-rejilla button.active { border-color: var(--c-fuerte); background: var(--c-suave); color: var(--c-fuerte); }
 
+  /* plantel del delegado: puntos por categoría y ficha del jugador */
+  .tc-nota { color: #fff; font-size: 13px; line-height: 1.4; margin: -4px 2px 10px; text-shadow: 0 1px 6px #0007; }
+  .tc-pantalla .plantel-tabla tr.tocable { cursor: pointer; }
+  .tc-pantalla .plantel-tabla tr.tocable:active td { background: var(--c-suave); }
+  .jugador-btn { display: block; width: 100%; min-height: 36px; padding: 0; border: 0; background: none; text-align: left; font: 700 14px/1.25 'Inter', sans-serif; color: inherit; cursor: pointer; }
+  .puntos-cat { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: middle; }
+  .puntos-cat i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-fuerte); }
+  .tc-hoja.ficha { display: flex; flex-direction: column; overflow: hidden; background: #f4f6fb; touch-action: pan-y; }
+  .ficha-cab { flex: none; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .ficha-cab h4 { font: 400 27px/1.1 'Bebas Neue', sans-serif; letter-spacing: 1px; color: var(--c-fuerte); margin: 0 0 2px; }
+  .ficha-sub { font-size: 13px; color: #445069; margin-bottom: 10px; }
+  .ficha-cuerpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .ficha-aviso { border-radius: 14px; padding: 11px 12px; margin-bottom: 8px; font-size: 13px; font-weight: 700; line-height: 1.45; background: #fef3c7; color: #6b4a00; }
+  .ficha-aviso.susp { background: #fee2e2; color: #991b1b; }
+  .ficha-cat { background: #fff; color: #0b1220; border: 2px solid transparent; border-radius: 14px; padding: 12px; margin-bottom: 8px; }
+  .ficha-cat.aca { border-color: var(--c-fuerte); }
+  .ficha-cat-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .ficha-cat-titulo small { font-size: 11px; color: #445069; text-align: right; }
+  .ficha-datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
+  .ficha-datos div { background: #f1f3f9; border-radius: 10px; padding: 6px 2px; font-size: 11px; color: #445069; }
+  .ficha-datos span { display: block; font: 400 24px/1.1 'Bebas Neue', sans-serif; color: #0b1220; }
+  .ficha-cerrar { flex: none; width: 100%; min-height: 48px; margin-top: 6px; border: 0; border-radius: 14px; background: var(--c-fuerte); color: #fff; font: 700 15px 'Inter', sans-serif; cursor: pointer; }
+
   /* contenido: títulos sobre el color, tablas y tarjetas blancas */
   .tc-pantalla .cons-card { background: transparent; border: 0; box-shadow: none; padding: 0; margin-bottom: 18px; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .tc-pantalla .cons-card h3 { margin: 0 2px 10px !important; padding: 0 !important; border: 0 !important; color: #fff; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 21px; letter-spacing: 1px; text-shadow: 0 1px 6px #0007; }
@@ -1282,6 +1305,19 @@
     <div class="tc-asa"></div>
     <h4>Elegí la categoría</h4>
     <div class="tc-rejilla" id="rejilla-categorias"></div>
+  </div>
+</div>
+
+<!-- FICHA DEL JUGADOR (Plantel del delegado) -->
+<div class="tema tc-velo" id="velo-ficha" onclick="if (event.target === this) cerrarFicha()">
+  <div class="tc-hoja ficha" id="hoja-ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nombre">
+    <div class="ficha-cab">
+      <div class="tc-asa"></div>
+      <h4 id="ficha-nombre"></h4>
+      <div class="ficha-sub" id="ficha-sub"></div>
+    </div>
+    <div class="ficha-cuerpo" id="ficha-cuerpo" aria-live="polite"></div>
+    <button type="button" class="ficha-cerrar" id="ficha-cerrar" onclick="cerrarFicha()">Cerrar</button>
   </div>
 </div>
 
@@ -1685,6 +1721,7 @@ async function doLogout() {
   miClubSecActual = "posiciones";
   adminSecActual = "posiciones";
   cerrarCategorias();
+  cerrarFicha();
 }
 
 // ══════════════════════════════════
@@ -3336,12 +3373,19 @@ async function renderMiClub() {
     return;
   }
   if (sec === "plantel") {
+    // Se traen las fichas de todas las categorías del delegado para saber
+    // quién está en más de una (en +55 la ficha vive en la unión de clubes).
+    const visibles = categoriasVisiblesPerfil(currentPerfil);
+    const clubIds = [...new Set(visibles.map(c => clubParaCategoria(currentPerfil.club_id, c)))];
     const [{ data: jugadoresData }, { data: incData }] = await Promise.all([
-      sb.from("jugadores").select("id,nombre").eq("club_id", clubId).eq("categoria", cat).eq("activo", true).order("nombre"),
+      sb.from("jugadores").select("id,nombre,dni,club_id,categoria").in("club_id", clubIds).eq("activo", true).order("nombre"),
       sb.from("incidencias").select("jugador_id,goles,amarillas,roja,jugo,partidos!inner(categoria)")
         .eq("club_id", clubId).eq("partidos.categoria", cat)
     ]);
-    const plantel = jugadoresData || [];
+    const fichas = (jugadoresData || []).filter(j =>
+      visibles.includes(j.categoria) && j.club_id === clubParaCategoria(currentPerfil.club_id, j.categoria));
+    const plantel = fichas.filter(j => j.club_id === clubId && j.categoria === cat);
+    plantelDelegado = { fichas, cat };
 
     // Acumulado simple por jugador — sin ninguna lógica de suspensión acá, solo sumar.
     const stats = {};
@@ -3355,7 +3399,8 @@ async function renderMiClub() {
 
     cont.innerHTML = `<div class="cons-card">
       <h3>Plantel — ${esc(cat)} (${plantel.length})</h3>
-      ${plantel.length ? `<table class="cons-table" style="width:100%;table-layout:fixed;">
+      ${plantel.length ? `<p class="tc-nota">Los puntos muestran en cuántas categorías está. Tocá un jugador para ver su ficha.</p>
+      <table class="cons-table plantel-tabla" style="width:100%;table-layout:fixed;">
       <thead><tr>
         <th style="width:22px;">#</th><th>Jugador</th>
         <th style="width:28px;text-align:center;" title="Partidos firmados">PF</th>
@@ -3365,9 +3410,11 @@ async function renderMiClub() {
       </tr></thead>
       <tbody>${plantel.map((p, i) => {
         const s = stats[p.id] || { pj: 0, goles: 0, amarillas: 0, rojas: 0 };
-        return `<tr>
+        const nCats = new Set(fichasDePersona(p, fichas).map(f => f.categoria)).size;
+        return `<tr class="tocable" data-ficha="${esc(p.id)}">
           <td class="rank">${i+1}</td>
-          <td style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.nombre)}</td>
+          <td style="overflow-wrap:anywhere;"><button type="button" class="jugador-btn">${esc(p.nombre)}${nCats > 1
+            ? `<span class="puntos-cat" role="img" aria-label="En ${nCats} categorías">${"<i></i>".repeat(nCats)}</span>` : ""}</button></td>
           <td style="text-align:center;">${s.pj}</td>
           <td style="text-align:center;">${s.goles}</td>
           <td style="text-align:center;">${s.amarillas}</td>
@@ -3379,6 +3426,122 @@ async function renderMiClub() {
     return;
   }
 }
+
+// ── Ficha del jugador (Plantel del delegado) ──
+let plantelDelegado = { fichas: [], cat: "" };
+let fichaPedido = 0;      // descarta respuestas de una ficha que ya se cerró
+let fichaOrigen = null;   // botón al que vuelve el foco al cerrar
+
+// Todas las fichas de la misma persona: mismo DNI; si a alguna le falta el
+// DNI, mismo nombre. Dos homónimos con distinto DNI nunca se juntan.
+function fichasDePersona(jugador, fichas) {
+  const limpio = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+  const doc = j => String(j.dni || "").replace(/\D/g, "");
+  const nombre = limpio(jugador.nombre);
+  const dnis = new Set(fichas.filter(f => limpio(f.nombre) === nombre).map(doc).filter(Boolean));
+  if (doc(jugador)) dnis.add(doc(jugador));
+  const hayHomonimos = dnis.size > 1;
+  const dni = doc(jugador) || (hayHomonimos ? "" : [...dnis][0] || "");
+  return fichas.filter(f => {
+    if (f.id === jugador.id || (dni && doc(f) === dni)) return true;
+    if (limpio(f.nombre) !== nombre) return false;
+    return !hayHomonimos || (!doc(jugador) && !doc(f));
+  });
+}
+
+async function abrirFicha(jugadorId) {
+  const { fichas, cat } = plantelDelegado;
+  const jugador = fichas.find(f => String(f.id) === jugadorId);
+  if (!jugador) return;
+  const persona = fichasDePersona(jugador, fichas);
+  const categorias = CATEGORIAS.filter(c => persona.some(f => f.categoria === c));
+  const miClub = clubesCache[currentPerfil.club_id] || "Mi Club";
+  const textoCats = `${categorias.length} ${categorias.length === 1 ? "categoría" : "categorías"}`;
+
+  const velo = document.getElementById("velo-ficha");
+  const pantalla = document.getElementById("miclub-screen");
+  ["--c-fuerte", "--c-suave"].forEach(v => velo.style.setProperty(v, pantalla.style.getPropertyValue(v)));
+  const sub = document.getElementById("ficha-sub"), cuerpo = document.getElementById("ficha-cuerpo");
+  document.getElementById("ficha-nombre").textContent = jugador.nombre;
+  sub.textContent = `${miClub} · ${textoCats}`;
+  cuerpo.innerHTML = '<div class="no-data">Cargando...</div>';
+  cuerpo.scrollTop = 0;
+  fichaOrigen = document.activeElement;
+  velo.classList.add("abierto");
+  document.getElementById("ficha-cerrar").focus({ preventScroll: true });
+
+  const pedido = ++fichaPedido;
+  const ids = persona.map(f => f.id);
+  const [inc, san, acum] = await Promise.all([
+    sb.from("incidencias").select("jugador_id,club_id,goles,amarillas,roja,jugo,partidos!inner(categoria)").in("jugador_id", ids),
+    sb.from("sanciones").select("categoria,tipo,fechas_a_cumplir,fechas_cumplidas").in("jugador_id", ids).eq("estado", "Vigente"),
+    sb.from("acumulado_amarillas").select("nombre,club_id,total,en_suspension")
+      .in("club_id", [...new Set(persona.map(f => f.club_id))]).in("nombre", [...new Set(persona.map(f => f.nombre))])
+  ]);
+  if (pedido !== fichaPedido) return;
+  if (inc.error || san.error || acum.error) {
+    console.error(inc.error || san.error || acum.error);
+    cuerpo.innerHTML = '<div class="no-data">No se pudieron cargar los datos. Cerrá y volvé a tocar el jugador.</div>';
+    return;
+  }
+
+  const stats = {};
+  categorias.forEach(c => { stats[c] = { pj: 0, goles: 0, amarillas: 0, rojas: 0 }; });
+  (inc.data || []).forEach(i => {
+    const f = persona.find(x => x.id === i.jugador_id);
+    if (!f || i.club_id !== f.club_id || i.partidos?.categoria !== f.categoria) return;
+    const s = stats[f.categoria];
+    if (i.jugo) s.pj++;
+    s.goles += i.goles || 0;
+    s.amarillas += i.amarillas || 0;
+    if (i.roja) s.rojas++;
+  });
+  const firmados = categorias.reduce((t, c) => t + stats[c].pj, 0);
+  sub.textContent = `${miClub} · ${textoCats} · ${firmados} ${firmados === 1 ? "partido firmado" : "partidos firmados"}`;
+
+  const suspensiones = (san.data || []).map(x =>
+    `<div>🚫 Suspendido en ${esc(x.categoria)} (${esc(x.tipo)}): faltan ${Math.max(0, x.fechas_a_cumplir - (x.fechas_cumplidas || 0))} de ${x.fechas_a_cumplir}</div>`);
+
+  // El acumulado es por nombre y club: puede haber uno aparte en la unión (+55).
+  const clubesPersona = [...new Set(persona.map(f => f.club_id))];
+  const amarillas = clubesPersona.map(id => {
+    const filas = (acum.data || []).filter(a => a.club_id === id && persona.some(f => f.club_id === id && f.nombre === a.nombre));
+    const total = filas.reduce((t, a) => t + (a.total || 0), 0);
+    const aUna = total === 4 && !filas.some(a => a.en_suspension);
+    const donde = clubesPersona.length > 1 ? ` en ${esc(clubesCache[id] || "")}` : " (suman todas las categorías)";
+    return `<div>🟨 ${total}${total <= 5 ? " de 5" : ""} amarillas acumuladas${donde}${aUna ? " — una más y queda suspendido" : ""}</div>`;
+  });
+
+  cuerpo.innerHTML =
+    (suspensiones.length ? `<div class="ficha-aviso susp">${suspensiones.join("")}</div>` : "") +
+    `<div class="ficha-aviso">${amarillas.join("")}</div>` +
+    categorias.map(c => {
+      const s = stats[c];
+      const clubId = persona.find(f => f.categoria === c).club_id;
+      const notas = [clubId !== currentPerfil.club_id ? esc(clubesCache[clubId] || "") : "", c === cat ? "estás acá" : ""].filter(Boolean);
+      return `<div class="ficha-cat${c === cat ? " aca" : ""}">
+        <div class="ficha-cat-titulo">${esc(c)}<small>${notas.join(" · ")}</small></div>
+        <div class="ficha-datos">${[["Firmados", s.pj], ["Goles", s.goles], ["Amarillas", s.amarillas], ["Rojas", s.rojas]]
+          .map(([t, v]) => `<div><span>${v}</span>${t}</div>`).join("")}</div></div>`;
+    }).join("");
+}
+
+function cerrarFicha() {
+  const velo = document.getElementById("velo-ficha");
+  if (!velo.classList.contains("abierto")) return;
+  fichaPedido++;
+  velo.classList.remove("abierto");
+  document.getElementById("hoja-ficha").style.cssText = "";
+  if (fichaOrigen && fichaOrigen.isConnected) fichaOrigen.focus({ preventScroll: true });
+}
+
+document.getElementById("miclub-content").addEventListener("click", e => {
+  const fila = e.target.closest("tr[data-ficha]");
+  if (!fila) return;
+  fila.querySelector("button").focus({ preventScroll: true });
+  abrirFicha(fila.dataset.ficha);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarFicha(); });
 
 // ══════════════════════════════════
 // APARIENCIA Y NAVEGACIÓN (estilo móvil)
@@ -3527,16 +3690,16 @@ function elegirCategoria(zona, categoria) {
   ponerEtiquetaCategoria(zona);
   ZONAS[zona].render();
 }
-// La hoja también se cierra arrastrándola hacia abajo.
-(function () {
-  const hoja = document.getElementById("hoja-categorias");
+// Las hojas también se cierran arrastrándolas hacia abajo. En la ficha se
+// arrastra desde el encabezado, para que el resto se pueda desplazar.
+function arrastrarParaCerrar(hoja, agarre, cerrar) {
   let y0 = null, t0 = 0, dy = 0;
-  hoja.addEventListener("pointerdown", e => {
+  agarre.addEventListener("pointerdown", e => {
     if (e.target.closest("button")) return;
     y0 = e.clientY; t0 = performance.now(); dy = 0;
-    hoja.setPointerCapture(e.pointerId); hoja.style.transition = "none";
+    agarre.setPointerCapture(e.pointerId); hoja.style.transition = "none";
   });
-  hoja.addEventListener("pointermove", e => {
+  agarre.addEventListener("pointermove", e => {
     if (y0 === null) return;
     const d = e.clientY - y0; dy = d > 0 ? d : d / 6;
     hoja.style.transform = `translate(-50%, ${dy}px)`;
@@ -3544,11 +3707,13 @@ function elegirCategoria(zona, categoria) {
   const soltar = () => {
     if (y0 === null) return;
     y0 = null; hoja.style.transition = "";
-    if (dy > 110 || dy / (performance.now() - t0) > 0.35) cerrarCategorias(); else hoja.style.transform = "";
+    if (dy > 110 || dy / (performance.now() - t0) > 0.35) cerrar(); else hoja.style.transform = "";
   };
-  hoja.addEventListener("pointerup", soltar);
-  hoja.addEventListener("pointercancel", soltar);
-})();
+  agarre.addEventListener("pointerup", soltar);
+  agarre.addEventListener("pointercancel", soltar);
+}
+arrastrarParaCerrar(document.getElementById("hoja-categorias"), document.getElementById("hoja-categorias"), cerrarCategorias);
+arrastrarParaCerrar(document.getElementById("hoja-ficha"), document.querySelector("#hoja-ficha .ficha-cab"), cerrarFicha);
 
 // ── Entrada del contenido: fundido y filas en cascada ──
 function animarContenido(cont) {
