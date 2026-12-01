@@ -1013,6 +1013,68 @@
   .tema .btn-nueva-planilla { flex-shrink: 0; min-height: 48px; padding: 0 14px; border-radius: 14px; font: 700 13px 'Inter', sans-serif; }
   .tc-cuerpo { padding: 0 12px 16px; }
 
+  /* suspensiones del administrador: lista por club */
+  .tc-cat[hidden] { display: none; }
+  .tc-cat[hidden] + .btn-nueva-planilla { flex: 1; }
+  .susp { padding-bottom: 64px; }
+  .susp-buscar { width: 100%; min-height: 46px; border: 0; border-radius: 14px; padding: 0 14px; margin-bottom: 8px; font: 500 16px 'Inter', sans-serif; background: #fff; color: #0b1220; }
+  .susp-pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 8px; border-radius: 14px; background: #0003; }
+  .susp-pestanas button { min-height: 40px; border: 0; border-radius: 11px; background: none; color: #fff; font: 700 14px 'Inter', sans-serif; cursor: pointer; }
+  .susp-pestanas button.active { background: #fff; color: var(--c-fuerte); }
+  .susp-club { background: #fff; border-radius: 16px; margin-bottom: 8px; overflow: hidden; }
+  .susp-club-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 8px 12px; border: 0; background: #fff; color: #0b1220; font: 800 15px 'Inter', sans-serif; text-align: left; cursor: pointer; }
+  .susp-club-btn img, .susp-elegir img { width: 38px; height: 38px; object-fit: contain; flex: none; }
+  .susp-club-btn .nombre { flex: 1; min-width: 0; }
+  .susp-cuenta { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #fee2e2; color: #991b1b; }
+  .susp-cuenta.fin { background: #dcfce7; color: #166534; }
+  .susp-fila { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 54px; padding: 10px 12px; border: 0; border-top: 1px solid #eef1f8; background: #fff; color: #0b1220; font-family: 'Inter', sans-serif; text-align: left; cursor: pointer; }
+  .susp-fila:active { background: var(--c-suave); }
+  .susp-fila .datos { flex: 1; min-width: 0; }
+  .susp-fila b { display: block; font-size: 14px; line-height: 1.3; }
+  .susp-fila .linea { display: block; margin-top: 4px; font-size: 12px; line-height: 1.4; color: #5a6580; }
+  .susp-fila strong { font-size: 13px; color: #b91c1c; white-space: nowrap; }
+  .susp-fila strong.fin { color: #15803d; }
+  .susp-tipo { display: inline-block; margin-right: 6px; padding: 3px 8px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .susp-tipo.amarilla { background: #fef3c7; color: #6b4a00; }
+  .susp-tipo.informe { background: #ede9fe; color: #4c1d95; }
+  .susp-vacio { color: #fff; text-align: center; padding: 26px 10px; font-size: 14px; font-weight: 600; text-shadow: 0 1px 6px #0007; }
+  .susp-nueva { position: fixed; z-index: 160; right: max(14px, calc(50% - 416px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); min-height: 50px; padding: 0 18px;
+    border: 2px solid #fff; border-radius: 999px; background: #0b1220; color: #fff; font: 800 14px 'Inter', sans-serif; box-shadow: 0 8px 22px #0006; cursor: pointer; }
+  .susp-nueva[hidden] { display: none; }
+
+  /* suspensiones: ventana para editar y para cargar */
+  .tc-hoja.ficha.alta { height: 90vh; height: 90dvh; max-height: 90dvh; }
+  .susp-cab-fila { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .susp-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #fff; color: #445069; font-size: 22px; line-height: 1; cursor: pointer; }
+  .susp-hoja { color: #0b1220; font-family: 'Inter', sans-serif; }
+  .susp-sub { font-size: 13px; line-height: 1.5; color: #445069; margin-bottom: 10px; }
+  .susp-rotulo { font-size: 12px; font-weight: 800; color: #445069; margin: 12px 0 6px; }
+  .susp-contador { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 14px; padding: 6px; }
+  .susp-contador button { width: 52px; height: 48px; border: 0; border-radius: 12px; background: var(--c-suave); color: var(--c-fuerte); font: 800 24px 'Inter', sans-serif; cursor: pointer; }
+  .susp-contador output { font: 400 30px 'Bebas Neue', sans-serif; letter-spacing: 1px; }
+  .susp-opciones { display: flex; flex-wrap: wrap; gap: 6px; }
+  .susp-opciones button { min-height: 42px; padding: 0 13px; border: 2px solid #dde2ee; border-radius: 12px; background: #fff; color: #0b1220; font: 700 13px 'Inter', sans-serif; cursor: pointer; }
+  .susp-opciones button.active { border-color: var(--c-fuerte); background: var(--c-suave); color: var(--c-fuerte); }
+  .susp-campo { width: 100%; min-height: 46px; border: 2px solid #dde2ee; border-radius: 12px; padding: 11px 12px; font: 500 16px 'Inter', sans-serif; background: #fff; color: #0b1220; }
+  textarea.susp-campo { min-height: 76px; resize: vertical; }
+  .susp-elegir { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 6px; padding: 8px 10px; border: 2px solid #dde2ee; border-radius: 12px; background: #fff; color: #0b1220; font-family: 'Inter', sans-serif; text-align: left; cursor: pointer; }
+  .susp-elegir.active { border-color: var(--c-fuerte); background: var(--c-suave); }
+  .susp-elegir b { display: block; font-size: 14px; }
+  .susp-elegir small { display: block; font-size: 12px; color: #5a6580; }
+  .susp-informe { background: #fff; border-radius: 14px; padding: 0 12px; margin-top: 12px; }
+  .susp-informe summary { min-height: 46px; display: flex; align-items: center; font-weight: 700; font-size: 13.5px; color: var(--c-fuerte); cursor: pointer; }
+  .susp-informe p { font-size: 13px; line-height: 1.5; color: #28324a; padding-bottom: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .susp-informe small { display: block; font-size: 12px; color: #5a6580; padding-bottom: 8px; line-height: 1.45; }
+  .susp-principal { width: 100%; min-height: 50px; margin-top: 14px; border: 0; border-radius: 14px; background: var(--c-fuerte); color: #fff; font: 700 15px 'Inter', sans-serif; cursor: pointer; }
+  .susp-principal:disabled { opacity: .4; cursor: default; }
+  .susp-borrar { width: 100%; min-height: 46px; margin-top: 8px; border: 0; border-radius: 14px; background: none; color: #b91c1c; font: 700 14px 'Inter', sans-serif; cursor: pointer; }
+  .susp-borrar.seguro { background: #b91c1c; color: #fff; }
+  .susp-pasos { display: flex; gap: 5px; margin-bottom: 12px; }
+  .susp-pasos i { flex: 1; height: 6px; border-radius: 9px; background: #dde2ee; }
+  .susp-pasos i.ok { background: var(--c-fuerte); }
+  .susp-atras { border: 0; background: none; min-height: 40px; padding: 0; color: var(--c-fuerte); font: 700 13px 'Inter', sans-serif; cursor: pointer; }
+  .susp-resumen { background: #fff; border-radius: 14px; padding: 12px; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+
   /* pestañas y barra inferior, con la marca que se desliza */
   .tc-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #ffffff33; padding: 4px; border-radius: 14px; margin-bottom: 14px; }
   .tc-seg[hidden] { display: none; }
@@ -1296,7 +1358,19 @@
       <div class="no-data">Cargando...</div>
     </div>
   </div>
+  <button type="button" class="susp-nueva" id="admin-nueva-susp" onclick="abrirNuevaSuspension()" hidden>+ Nueva</button>
   <nav class="tc-nav" id="admin-nav"></nav>
+</div>
+
+<!-- SUSPENSIONES: editar y cargar (administrador) -->
+<div class="tema tc-velo" id="velo-susp" onclick="if (event.target === this) cerrarSusp()">
+  <div class="tc-hoja ficha susp-hoja" id="hoja-susp" role="dialog" aria-modal="true" aria-labelledby="susp-titulo">
+    <div class="ficha-cab">
+      <div class="tc-asa"></div>
+      <div class="susp-cab-fila"><h4 id="susp-titulo"></h4><button type="button" class="susp-x" id="susp-x" onclick="cerrarSusp()" aria-label="Cerrar">×</button></div>
+    </div>
+    <div class="ficha-cuerpo" id="susp-cuerpo"></div>
+  </div>
 </div>
 
 <!-- HOJA DE CATEGORÍAS -->
@@ -1722,6 +1796,8 @@ async function doLogout() {
   adminSecActual = "posiciones";
   cerrarCategorias();
   cerrarFicha();
+  cerrarSusp();
+  suspUI = { ver: "Vigente", q: "", abiertos: {} };
 }
 
 // ══════════════════════════════════
@@ -2935,198 +3011,375 @@ async function eliminarFixture(id) {
 }
 
 // ══════════════════════════════════
-// SANCIONES / TARJETAS (solo admin, editable)
+// SUSPENSIONES (solo admin): lista por club, edición y carga guiada
 // ══════════════════════════════════
-async function renderSanciones(editable) {
-  // Sin filtro de categoría: una sanción bloquea al jugador en todas las
-  // categorías, así que se ven todas juntas para no perderse ninguna.
-  const { data, error } = await sb.from("sanciones")
-    .select("id,tipo,categoria,fecha_inicio,fechas_a_cumplir,fechas_cumplidas,estado,club_id,jugadores(nombre)")
-    .order("estado").order("fecha_inicio", { ascending: false });
-  if (error) { console.error(error); return `<div class="no-data">Error al cargar sanciones.</div>`; }
-  const rows = data || [];
-  let formulario = "";
-  if (editable) {
-    await ensureClubes();
-    formulario = formularioSancionManual();
-  }
-  if (!rows.length) {
-    return `${formulario}<div class="cons-card"><h3>Suspensiones — todas las categorías</h3><div class="no-data">Sin sanciones registradas.</div></div>`;
-  }
-  return `${formulario}
-  <div class="cons-card">
-    <h3>Suspensiones — todas las categorías</h3>
-    <div class="table-scroll"><table class="cons-table" style="min-width:620px;">
-      <thead><tr><th>Jugador</th><th>Club</th><th>Categoría</th><th>Tipo</th><th style="text-align:center;">Fechas</th><th style="text-align:center;">Faltan</th><th>Estado</th>${editable ? "<th></th>" : ""}</tr></thead>
-      <tbody>
-      ${rows.map(r => {
-        const club = clubesCache[r.club_id] || "?";
-        if (!editable) {
-          return `<tr>
-            <td style="font-weight:600">${esc(r.jugadores?.nombre || "")}</td>
-            <td>${esc(club)}</td>
-            <td>${esc(r.categoria)}</td>
-            <td>${esc(r.tipo)}</td>
-            <td style="text-align:center;">${r.fechas_a_cumplir}</td>
-            <td style="text-align:center;font-weight:700;">${r.estado === "Vigente" ? Math.max(0, r.fechas_a_cumplir - (r.fechas_cumplidas || 0)) : 0}</td>
-            <td>${r.estado === "Vigente" ? "🚫 Vigente" : "✅ Cumplida"}</td>
-          </tr>`;
-        }
-        return `<tr class="edit-row">
-          <td style="font-weight:600">${esc(r.jugadores?.nombre || "")}</td>
-          <td>${esc(club)}</td>
-          <td>${esc(r.categoria)}</td>
-          <td>${esc(r.tipo)}</td>
-          <td style="text-align:center;"><input type="number" id="sc-fc-${r.id}" value="${r.fechas_a_cumplir}" min="1" max="10"></td>
-          <td style="text-align:center;font-weight:700;">${r.estado === "Vigente" ? Math.max(0, r.fechas_a_cumplir - (r.fechas_cumplidas || 0)) : 0}</td>
-          <td><select id="sc-est-${r.id}">
-            <option value="Vigente" ${r.estado === "Vigente" ? "selected" : ""}>Vigente</option>
-            <option value="Cumplida" ${r.estado === "Cumplida" ? "selected" : ""}>Cumplida</option>
-          </select></td>
-          <td style="white-space:nowrap;">
-            <button class="btn-mini" onclick="guardarSancion('${r.id}')">Guardar</button>
-            <button class="btn-mini danger" onclick="eliminarSancion('${r.id}')">✕</button>
-          </td>
-        </tr>`;
-      }).join("")}
-      </tbody>
-    </table></div>
-  </div>`;
-}
-
-// ── Suspensión por informe del árbitro (no sale de una planilla) ──
-// Por ejemplo, un jugador que insulta desde afuera de la cancha y el árbitro
-// lo identifica. Se ata al partido donde ocurrió, así se cuenta igual que las
-// rojas: se cumple con las planillas que el club vaya cargando después.
+// La suspensión por informe del árbitro no sale de una planilla (ej. un jugador
+// que insulta desde afuera). Se ata al partido donde ocurrió, así se cumple
+// igual que las rojas: con las planillas que el club vaya cargando después.
 const TIPO_SANCION_INFORME = "Informe";
+const MOTIVO_INFORME = "Informe del árbitro";
+const MAX_FECHAS_SUSPENSION = 10;
 
-function formularioSancionManual() {
-  const clubes = Object.keys(clubesPorNombre).sort((a, b) => a.localeCompare(b, "es"))
-    .map(n => `<option value="${clubesPorNombre[n]}">${esc(n)}</option>`).join("");
-  const cats = CATEGORIAS.map(c => `<option value="${esc(c)}" ${c === adminCatActual ? "selected" : ""}>${esc(c)}</option>`).join("");
-  return `
-  <details class="cons-card" style="padding:12px 16px;">
-    <summary style="cursor:pointer;font-weight:700;color:#1a3fcc;font-family:Arial,sans-serif;font-size:14px;">➕ Agregar suspensión por informe del árbitro</summary>
-    <div style="font-size:12px;color:#666;margin:10px 0;font-family:Arial,sans-serif;">
-      Para sanciones que no salen de una planilla (por ejemplo, insultos desde afuera de la cancha).
-      Elegí el partido donde ocurrió (puede ser de otros clubes, por ejemplo si el jugador estaba en la tribuna):
-      la suspensión se cumple con las planillas que su club cargue después.
-      Se aplica en todas las categorías donde figura ese jugador en el club.
-    </div>
-    <div class="add-fixture-form">
-      <select id="sf-club" onchange="cargarOpcionesSancion()"><option value="">Club...</option>${clubes}</select>
-      <span style="font-size:11px;color:#666;">Jugador de:</span>
-      <select id="sf-cat" onchange="sincronizarCatPartido()">${cats}</select>
-      <select id="sf-jug"><option value="">Jugador...</option></select>
-      <span style="font-size:11px;color:#666;">Partido de:</span>
-      <select id="sf-cat-partido" onchange="cargarOpcionesSancion()">${cats}</select>
-      <select id="sf-partido"><option value="">Partido donde ocurrió...</option></select>
-      <input type="number" id="sf-fechas" value="1" min="1" max="10" style="width:64px;" title="Fechas de suspensión">
-      <input type="text" id="sf-motivo" placeholder="Motivo (ej: insultos al árbitro desde afuera)" style="flex:1;min-width:200px;">
-      <button class="btn-mini" onclick="agregarSancionInforme()">Agregar</button>
-    </div>
-  </details>`;
-}
+let suspUI = { ver: "Vigente", q: "", abiertos: {} };
+let suspDatos = { filas: [], partidos: {} };
+let suspEdit = null;     // suspensión abierta para editar
+let suspAlta = null;     // carga guiada en curso
+let suspPedido = 0;      // descarta respuestas de una ventana que ya se cerró
 
 function fechaCalLegible(f) {
   const m = String(f || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? `${m[3]}-${m[2]}-${m[1]}` : String(f || "");
 }
+const sinAcentos = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const equiposDe = p => `${clubesCache[p.club_local_id] || "?"} vs ${clubesCache[p.club_visitante_id] || "?"}`;
+const faltanDe = r => Math.max(0, r.fechas_a_cumplir - (r.fechas_cumplidas || 0));
 
-// Al cambiar la categoría del jugador, el partido se propone de esa misma
-// categoría (lo más común); se puede cambiar aparte si el hecho pasó en otra.
-function sincronizarCatPartido() {
-  document.getElementById("sf-cat-partido").value = document.getElementById("sf-cat").value;
-  cargarOpcionesSancion();
+// Roja directa y doble amarilla comparten el tipo "Roja": las distingue el motivo
+// que guarda la carga de la planilla.
+function comoFue(r) {
+  if (r.tipo === "Roja") return /doble/i.test(r.motivo || "") ? "Doble amarilla" : "Roja directa";
+  if (r.tipo === "Amarillas") return "5 amarillas";
+  return r.tipo;
+}
+function insigniaSusp(r) {
+  const clase = r.tipo === TIPO_SANCION_INFORME ? "informe" : (r.tipo === "Amarillas" || comoFue(r) === "Doble amarilla") ? "amarilla" : "";
+  return `<span class="susp-tipo ${clase}">${esc(comoFue(r))}</span>`;
+}
+function partidoCorto(r) {
+  const p = suspDatos.partidos[r.partido_id];
+  return p ? `Fecha ${p.fecha_nro} · ${equiposDe(p)}` : "Partido sin registrar";
 }
 
-async function cargarOpcionesSancion() {
-  const clubId = document.getElementById("sf-club").value;
-  const cat = document.getElementById("sf-cat").value;
-  const catPartido = document.getElementById("sf-cat-partido").value;
-  const selJug = document.getElementById("sf-jug");
-  const selPar = document.getElementById("sf-partido");
-  selJug.innerHTML = '<option value="">Jugador...</option>';
-  selPar.innerHTML = '<option value="">Partido donde ocurrió...</option>';
-  if (!clubId || !cat || !catPartido) return;
-
-  const [{ data: jug }, { data: par }] = await Promise.all([
-    sb.from("jugadores").select("id,nombre").eq("club_id", clubId).eq("categoria", cat).eq("activo", true).order("nombre"),
-    // Todos los partidos de esa categoría, no solo los del club del jugador: el hecho puede
-    // haber pasado en un partido de otros clubes (ej. un jugador que insulta desde la tribuna).
-    sb.from("partidos").select("id,fecha_nro,fecha_cal,club_local_id,club_visitante_id").eq("categoria", catPartido)
-      .order("fecha_cal", { ascending: false })
-  ]);
-  (jug || []).forEach(j => {
-    const o = document.createElement("option"); o.value = j.id; o.textContent = j.nombre; selJug.appendChild(o);
-  });
-  (par || []).forEach(p => {
-    const o = document.createElement("option"); o.value = p.id;
-    o.textContent = `Fecha ${p.fecha_nro} · ${fechaCalLegible(p.fecha_cal)} · ${clubesCache[p.club_local_id] || "?"} vs ${clubesCache[p.club_visitante_id] || "?"}`;
-    selPar.appendChild(o);
-  });
+async function cargarSuspensiones() {
+  await ensureClubes();
+  // Sin filtro de categoría: una sanción bloquea al jugador en todas las
+  // categorías, así que se ven todas juntas para no perderse ninguna.
+  const { data, error } = await sb.from("sanciones")
+    .select("id,tipo,categoria,motivo,fecha_inicio,fechas_a_cumplir,fechas_cumplidas,estado,club_id,partido_id,observacion_arbitro,jugadores(nombre)")
+    .order("estado").order("fecha_inicio", { ascending: false });
+  if (error) { console.error(error); return false; }
+  const ids = [...new Set((data || []).map(r => r.partido_id).filter(Boolean))];
+  const partidos = {};
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data: tanda, error: errPartidos } = await sb.from("partidos")
+      .select("id,fecha_nro,fecha_cal,club_local_id,club_visitante_id,observacion").in("id", ids.slice(i, i + 100));
+    if (errPartidos) { console.error(errPartidos); return false; }
+    (tanda || []).forEach(p => { partidos[p.id] = p; });
+  }
+  suspDatos = { filas: data || [], partidos };
+  return true;
 }
 
-async function agregarSancionInforme() {
-  const clubId = document.getElementById("sf-club").value;
-  const cat = document.getElementById("sf-cat").value;
-  const jugadorId = document.getElementById("sf-jug").value;
-  const partidoId = document.getElementById("sf-partido").value;
-  const fechas = parseInt(document.getElementById("sf-fechas").value || 0);
-  const motivo = document.getElementById("sf-motivo").value.trim();
-  if (!clubId || !jugadorId || !partidoId) { showToast("Elegí club, jugador y el partido donde ocurrió", "error"); return; }
-  if (!(fechas >= 1)) { showToast("Indicá cuántas fechas de suspensión", "error"); return; }
+async function renderSanciones() {
+  if (!(await cargarSuspensiones())) return `<div class="no-data">Error al cargar las suspensiones.</div>`;
+  return `<div class="susp">
+    <input type="search" class="susp-buscar" data-susp-q placeholder="Buscar jugador" aria-label="Buscar jugador" value="${esc(suspUI.q)}" autocomplete="off">
+    <div class="susp-pestanas" id="susp-pestanas">${htmlPestanasSusp()}</div>
+    <div id="susp-lista">${htmlListaSusp()}</div>
+  </div>`;
+}
+function htmlPestanasSusp() {
+  return [["Vigente", "Vigentes"], ["Cumplida", "Cumplidas"]].map(([estado, texto]) =>
+    `<button type="button" class="${suspUI.ver === estado ? "active" : ""}" aria-pressed="${suspUI.ver === estado}" data-susp-ver="${estado}">${texto} (${suspDatos.filas.filter(r => r.estado === estado).length})</button>`).join("");
+}
+function htmlListaSusp() {
+  const q = sinAcentos(suspUI.q).split(/\s+/).filter(Boolean);
+  const filas = suspDatos.filas.filter(r => r.estado === suspUI.ver &&
+    q.every(palabra => sinAcentos(r.jugadores?.nombre).includes(palabra)));
+  if (!filas.length) {
+    return `<div class="susp-vacio">${q.length ? "Ningún jugador coincide con la búsqueda." : suspUI.ver === "Vigente" ? "No hay suspensiones vigentes." : "Todavía no hay suspensiones cumplidas."}</div>`;
+  }
+  const porClub = {};
+  filas.forEach(r => { (porClub[clubesCache[r.club_id] || "?"] = porClub[clubesCache[r.club_id] || "?"] || []).push(r); });
+  return Object.keys(porClub).sort((a, b) => a.localeCompare(b, "es")).map((club, i) => {
+    const suyas = porClub[club].sort((a, b) => (a.jugadores?.nombre || "").localeCompare(b.jugadores?.nombre || "", "es") ||
+      CATEGORIAS.indexOf(a.categoria) - CATEGORIAS.indexOf(b.categoria));
+    // Buscando se abren todos; si no, arranca abierto el primero.
+    const abierto = q.length > 0 || (suspUI.abiertos[club] ?? i === 0);
+    const escudo = CLUBES_VISUAL[club] ? CLUBES_VISUAL[club].logo : "./logo2.png";
+    return `<div class="susp-club">
+      <button type="button" class="susp-club-btn" data-susp-club="${esc(club)}" aria-expanded="${abierto}">
+        <img src="${escudo}" alt=""><span class="nombre">${esc(club)}</span>
+        <span class="susp-cuenta ${suspUI.ver === "Cumplida" ? "fin" : ""}">${suyas.length}</span><span aria-hidden="true">${abierto ? "▴" : "▾"}</span>
+      </button>
+      ${abierto ? suyas.map(r => `<button type="button" class="susp-fila" data-susp-id="${esc(r.id)}">
+        <span class="datos"><b>${esc(r.jugadores?.nombre || "")}</b>
+          <span class="linea">${insigniaSusp(r)}${esc(r.categoria)}</span>
+          <span class="linea">${esc(partidoCorto(r))}</span></span>
+        <strong class="${r.estado === "Vigente" ? "" : "fin"}">${r.estado === "Vigente" ? `Faltan ${faltanDe(r)} de ${r.fechas_a_cumplir}` : "Cumplida"}</strong>
+      </button>`).join("") : ""}
+    </div>`;
+  }).join("");
+}
+function pintarSuspensiones() {
+  const lista = document.getElementById("susp-lista");
+  if (!lista) return;
+  document.getElementById("susp-pestanas").innerHTML = htmlPestanasSusp();
+  lista.innerHTML = htmlListaSusp();
+}
+async function recargarSuspensiones() {
+  if (await cargarSuspensiones()) pintarSuspensiones();
+  else showToast("No se pudo actualizar la lista", "error");
+}
 
-  const { data: partido, error: errPartido } = await sb.from("partidos").select("fecha_nro").eq("id", partidoId).single();
-  if (errPartido || !partido) { showToast("No se pudo leer el partido elegido", "error"); return; }
+// ── Ventana ──
+function abrirHojaSusp(titulo, alta) {
+  const velo = document.getElementById("velo-susp");
+  const pantalla = document.getElementById("admin-home");
+  ["--c-fuerte", "--c-suave"].forEach(v => velo.style.setProperty(v, pantalla.style.getPropertyValue(v)));
+  document.getElementById("susp-titulo").textContent = titulo;
+  document.getElementById("hoja-susp").classList.toggle("alta", alta);
+  document.getElementById("susp-cuerpo").scrollTop = 0;
+  velo.classList.add("abierto");
+}
+function cerrarSusp() {
+  const velo = document.getElementById("velo-susp");
+  if (!velo.classList.contains("abierto")) return;
+  suspPedido++;
+  suspEdit = suspAlta = null;
+  velo.classList.remove("abierto");
+  document.getElementById("hoja-susp").style.cssText = "";
+}
+const htmlContador = total => `<div class="susp-rotulo">Fechas de suspensión</div>
+  <div class="susp-contador"><button type="button" data-susp-menos aria-label="Una fecha menos">−</button><output>${total}</output><button type="button" data-susp-mas aria-label="Una fecha más">+</button></div>`;
 
-  // La suspensión vale en todas las categorías donde figura esa persona en el
-  // club (mismo DNI, o mismo nombre si no tiene DNI): una sanción por categoría,
-  // y cada una se cumple con las planillas de su propia categoría.
-  const { data: plantel, error: errPlantel } = await sb.from("jugadores")
-    .select("id,nombre,categoria,dni").eq("club_id", clubId).eq("activo", true);
-  if (errPlantel) { showToast("Error: " + errPlantel.message, "error"); return; }
-  const norm = s => String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
-  const elegido = (plantel || []).find(j => j.id === jugadorId);
-  if (!elegido) { showToast("No se encontró al jugador elegido", "error"); return; }
-  // Misma persona: mismo DNI; si a alguna de las dos fichas le falta el DNI, mismo nombre.
-  // Dos fichas con DNI distinto nunca se consideran la misma persona (pueden ser homónimos).
-  const fichas = (plantel || []).filter(j =>
-    j.id === jugadorId ||
-    (elegido.dni && j.dni ? j.dni === elegido.dni : norm(j.nombre) === norm(elegido.nombre)));
+// ── Editar ──
+function editarSuspension(id) {
+  const r = suspDatos.filas.find(x => String(x.id) === id);
+  if (!r) return;
+  suspEdit = { r, total: r.fechas_a_cumplir, estado: r.estado, confirmar: false, informeAbierto: false };
+  pintarEdicionSusp();
+  abrirHojaSusp(r.jugadores?.nombre || "Jugador", false);
+  document.getElementById("susp-x").focus({ preventScroll: true });
+}
+function pintarEdicionSusp() {
+  const { r } = suspEdit;
+  const p = suspDatos.partidos[r.partido_id];
+  const informe = (p?.observacion || r.observacion_arbitro || "").trim();
+  const nota = r.tipo === TIPO_SANCION_INFORME && r.motivo && r.motivo !== MOTIVO_INFORME ? r.motivo : "";
+  document.getElementById("susp-cuerpo").innerHTML = `
+    <div class="susp-sub">${esc(clubesCache[r.club_id] || "?")} · ${esc(r.categoria)}<br>${insigniaSusp(r)}<br>
+      ${p ? `Fecha ${p.fecha_nro} · ${esc(fechaCalLegible(p.fecha_cal))} · ${esc(equiposDe(p))}` : "Partido sin registrar"}</div>
+    ${htmlContador(suspEdit.total)}
+    <div class="susp-rotulo">Estado</div>
+    <div class="susp-opciones">${["Vigente", "Cumplida"].map(e => `<button type="button" class="${suspEdit.estado === e ? "active" : ""}" aria-pressed="${suspEdit.estado === e}" data-susp-estado="${e}">${e}</button>`).join("")}</div>
+    <details class="susp-informe" ${suspEdit.informeAbierto ? "open" : ""}><summary>Ver informe del partido</summary>
+      ${nota ? `<small>Nota de la carga: ${esc(nota)}</small>` : ""}
+      ${informe ? `<small>El informe es del partido completo (los dos clubes).</small><p>${esc(informe)}</p>` : `<small>Este partido no tiene informe cargado.</small>`}
+    </details>
+    <button type="button" class="susp-principal" data-susp-guardar>Guardar cambios</button>
+    <button type="button" class="susp-borrar ${suspEdit.confirmar ? "seguro" : ""}" data-susp-borrar>${suspEdit.confirmar ? "Tocá otra vez para eliminar (no se puede deshacer)" : "Eliminar suspensión"}</button>`;
+}
+async function guardarSuspension(boton) {
+  const { r, total, estado } = suspEdit;
+  boton.disabled = true;
+  const { error } = await sb.from("sanciones").update({ estado, fechas_a_cumplir: total }).eq("id", r.id);
+  if (error) { boton.disabled = false; showToast("Error: " + error.message, "error"); return; }
+  cerrarSusp();
+  showToast("Sanción actualizada", "success");
+  await recargarSuspensiones();
+}
+async function eliminarSuspension(boton) {
+  if (!suspEdit.confirmar) { suspEdit.confirmar = true; pintarEdicionSusp(); return; }
+  boton.disabled = true;
+  const { error } = await sb.from("sanciones").delete().eq("id", suspEdit.r.id);
+  if (error) { boton.disabled = false; showToast("Error: " + error.message, "error"); return; }
+  cerrarSusp();
+  showToast("Sanción eliminada", "success");
+  await recargarSuspensiones();
+}
 
-  const { error } = await sb.from("sanciones").insert(fichas.map(j => ({
-    jugador_id: j.id, club_id: clubId, categoria: j.categoria,
-    tipo: TIPO_SANCION_INFORME, motivo: motivo || "Informe del árbitro",
-    fecha_inicio: partido.fecha_nro + 1, fechas_a_cumplir: fechas, fechas_cumplidas: 0,
-    estado: "Vigente", partido_id: partidoId
+// ── Carga guiada de una suspensión por informe ──
+async function abrirNuevaSuspension() {
+  const alta = suspAlta = { paso: 1, q: "", personas: null, persona: null, categoria: "", partidos: null, partido: null, total: 1, nota: "" };
+  suspEdit = null;
+  const pedido = ++suspPedido;
+  pintarAltaSusp();
+  abrirHojaSusp("Nueva suspensión", true);
+  document.querySelector("[data-susp-qj]")?.focus({ preventScroll: true });
+
+  await ensureClubes();
+  // Todos los jugadores habilitados, de a tandas (la base entrega hasta 1000 por vez).
+  const jugadores = [];
+  for (let desde = 0; ; desde += 1000) {
+    const { data, error } = await sb.from("jugadores").select("id,nombre,dni,club_id,categoria")
+      .eq("activo", true).order("nombre").order("id").range(desde, desde + 999);
+    if (pedido !== suspPedido) return;
+    if (error) { console.error(error); showToast("No se pudieron cargar los jugadores", "error"); cerrarSusp(); return; }
+    jugadores.push(...data);
+    if (data.length < 1000) break;
+  }
+  alta.personas = agruparPersonas(jugadores);
+  pintarResultadosAlta();
+}
+// Una entrada por persona y club, con todas sus fichas (la suspensión se aplica en
+// cada categoría donde figura; los homónimos con distinto DNI quedan separados).
+function agruparPersonas(jugadores) {
+  const porClub = {};
+  jugadores.forEach(j => { (porClub[j.club_id] = porClub[j.club_id] || []).push(j); });
+  const personas = [];
+  Object.entries(porClub).forEach(([clubId, fichas]) => {
+    const usadas = new Set();
+    [...fichas.filter(f => f.dni), ...fichas.filter(f => !f.dni)].forEach(f => {
+      if (usadas.has(f.id)) return;
+      const suyas = fichasDePersona(f, fichas).filter(x => !usadas.has(x.id));
+      suyas.forEach(x => usadas.add(x.id));
+      personas.push({ clubId, nombre: f.nombre, dni: f.dni || "", fichas: suyas });
+    });
+  });
+  return personas.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+}
+const categoriasDe = persona => CATEGORIAS.filter(c => persona.fichas.some(f => f.categoria === c));
+
+function htmlResultadosAlta() {
+  const a = suspAlta;
+  const palabras = sinAcentos(a.q).split(/\s+/).filter(Boolean);
+  if (palabras.join("").length < 2) return `<div class="susp-sub" style="margin-top:12px;">Escribí al menos 2 letras del apellido o nombre.</div>`;
+  if (!a.personas) return `<div class="susp-sub" style="margin-top:12px;">Cargando jugadores...</div>`;
+  const hallados = a.personas.map((p, i) => ({ p, i })).filter(({ p }) => palabras.every(w => sinAcentos(p.nombre).includes(w)));
+  if (!hallados.length) return `<div class="susp-sub" style="margin-top:12px;">Ningún jugador coincide.</div>`;
+  const repetidos = {};
+  hallados.forEach(({ p }) => { const k = sinAcentos(p.nombre); repetidos[k] = (repetidos[k] || 0) + 1; });
+  return hallados.slice(0, 30).map(({ p, i }) => {
+    const club = clubesCache[p.clubId] || "?";
+    const escudo = CLUBES_VISUAL[club] ? CLUBES_VISUAL[club].logo : "./logo2.png";
+    const doc = repetidos[sinAcentos(p.nombre)] > 1 && p.dni ? ` · DNI ${p.dni}` : "";
+    return `<button type="button" class="susp-elegir" data-susp-persona="${i}"><img src="${escudo}" alt="">
+      <span><b>${esc(p.nombre)}</b><small>${esc(club)} · ${esc(categoriasDe(p).join(", "))}${esc(doc)}</small></span></button>`;
+  }).join("") + (hallados.length > 30 ? `<div class="susp-sub" style="margin-top:10px;">Hay ${hallados.length} resultados: escribí más para afinar.</div>` : "");
+}
+function pintarResultadosAlta() {
+  const caja = document.getElementById("susp-resultados");
+  if (caja && suspAlta) caja.innerHTML = htmlResultadosAlta();
+}
+function pintarAltaSusp() {
+  const a = suspAlta;
+  const cabecera = `${a.paso > 1 ? '<button type="button" class="susp-atras" data-susp-atras>‹ Volver</button>' : ""}
+    <div class="susp-pasos" aria-label="Paso ${a.paso} de 4">${[1, 2, 3, 4].map(n => `<i class="${n <= a.paso ? "ok" : ""}"></i>`).join("")}</div>`;
+  let cuerpo = "";
+  if (a.paso === 1) {
+    cuerpo = `<div class="susp-rotulo">¿Quién? Buscá al jugador en todos los clubes</div>
+      <input type="search" class="susp-campo" data-susp-qj placeholder="Apellido o nombre" aria-label="Buscar jugador" value="${esc(a.q)}" autocomplete="off">
+      <div id="susp-resultados">${htmlResultadosAlta()}</div>`;
+  } else if (a.paso === 2) {
+    const partidos = !a.partidos ? `<div class="susp-sub" style="margin-top:12px;">Cargando partidos...</div>`
+      : !a.partidos.length ? `<div class="susp-sub" style="margin-top:12px;">No hay partidos cargados en ${esc(a.categoria)}.</div>`
+      : a.partidos.map((p, i) => `<button type="button" class="susp-elegir ${a.partido?.id === p.id ? "active" : ""}" data-susp-partido="${i}">
+          <span><b>${esc(equiposDe(p))}</b><small>Fecha ${p.fecha_nro} · ${esc(fechaCalLegible(p.fecha_cal))}</small></span></button>`).join("");
+    cuerpo = `<div class="susp-rotulo">¿En qué partido ocurrió?</div>
+      <div class="susp-sub">Puede ser un partido de otros clubes (por ejemplo, si estaba en la tribuna).</div>
+      <div class="susp-opciones">${CATEGORIAS.map(c => `<button type="button" class="${a.categoria === c ? "active" : ""}" data-susp-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+      ${partidos}
+      <button type="button" class="susp-principal" data-susp-siguiente ${a.partido ? "" : "disabled"}>Siguiente</button>`;
+  } else if (a.paso === 3) {
+    cuerpo = `${htmlContador(a.total)}
+      <div class="susp-rotulo">Nota corta (opcional)</div>
+      <textarea class="susp-campo" data-susp-nota maxlength="200" placeholder="Ej: insultos desde afuera">${esc(a.nota)}</textarea>
+      <button type="button" class="susp-principal" data-susp-siguiente>Siguiente</button>`;
+  } else {
+    cuerpo = `<div class="susp-rotulo">Revisá y confirmá</div>
+      <div class="susp-resumen"><b>${esc(a.persona.nombre)}</b> (${esc(clubesCache[a.persona.clubId] || "?")})<br>
+        Partido: Fecha ${a.partido.fecha_nro} · ${esc(fechaCalLegible(a.partido.fecha_cal))} · ${esc(equiposDe(a.partido))}<br>
+        Suspensión: <b>${a.total} ${a.total === 1 ? "fecha" : "fechas"}</b><br>Cómo fue: Informe<br>
+        ${a.nota.trim() ? `Nota: ${esc(a.nota.trim())}<br>` : ""}Se aplica en: <b>${esc(categoriasDe(a.persona).join(", "))}</b></div>
+      <button type="button" class="susp-principal" data-susp-confirmar>Confirmar suspensión</button>`;
+  }
+  document.getElementById("susp-cuerpo").innerHTML = cabecera + cuerpo;
+}
+// Todos los partidos de la categoría, no solo los del club del jugador.
+async function cargarPartidosAlta(categoria) {
+  const a = suspAlta;
+  a.categoria = categoria; a.partidos = null; a.partido = null;
+  pintarAltaSusp();
+  const { data, error } = await sb.from("partidos").select("id,fecha_nro,fecha_cal,club_local_id,club_visitante_id")
+    .eq("categoria", categoria).order("fecha_cal", { ascending: false });
+  if (suspAlta !== a || a.categoria !== categoria) return;
+  if (error) { console.error(error); showToast("No se pudieron cargar los partidos", "error"); }
+  a.partidos = data || [];
+  if (a.paso === 2) pintarAltaSusp();
+}
+async function confirmarSuspension(boton) {
+  const a = suspAlta;
+  boton.disabled = true; boton.textContent = "Guardando...";
+  // Una sanción por categoría: cada una se cumple con las planillas de la suya.
+  const { error } = await sb.from("sanciones").insert(a.persona.fichas.map(f => ({
+    jugador_id: f.id, club_id: a.persona.clubId, categoria: f.categoria,
+    tipo: TIPO_SANCION_INFORME, motivo: a.nota.trim() || MOTIVO_INFORME,
+    fecha_inicio: a.partido.fecha_nro + 1, fechas_a_cumplir: a.total, fechas_cumplidas: 0,
+    estado: "Vigente", partido_id: a.partido.id
   })));
   if (error) {
     console.error(error);
-    showToast(error.code === "23514"
-      ? "La base no acepta el tipo 'Informe' todavía (ver consulta de restricciones)"
-      : "Error: " + error.message, "error");
+    boton.disabled = false; boton.textContent = "Confirmar suspensión";
+    showToast("Error: " + error.message, "error");
     return;
   }
-  showToast(`Suspensión agregada en: ${fichas.map(j => j.categoria).join(", ")}`, "success");
-  renderAdminContent();
+  const categorias = categoriasDe(a.persona).join(", ");
+  suspUI.ver = "Vigente"; suspUI.q = "";
+  suspUI.abiertos[clubesCache[a.persona.clubId]] = true;
+  cerrarSusp();
+  showToast(`Suspensión agregada en: ${categorias}`, "success");
+  const buscador = document.querySelector("[data-susp-q]");
+  if (buscador) buscador.value = "";
+  await recargarSuspensiones();
 }
 
-async function guardarSancion(id) {
-  const estado = document.getElementById(`sc-est-${id}`).value;
-  const fechas = parseInt(document.getElementById(`sc-fc-${id}`).value || 1);
-  const { error } = await sb.from("sanciones").update({ estado, fechas_a_cumplir: fechas }).eq("id", id);
-  if (error) { showToast("Error: " + error.message, "error"); return; }
-  showToast("Sanción actualizada", "success");
-  renderAdminContent();
-}
+// ── Eventos ──
+(function () {
+  const contenido = document.getElementById("admin-content");
+  contenido.addEventListener("input", e => {
+    if (e.target.matches("[data-susp-q]")) { suspUI.q = e.target.value; document.getElementById("susp-lista").innerHTML = htmlListaSusp(); }
+  });
+  contenido.addEventListener("click", e => {
+    let b;
+    if (b = e.target.closest("[data-susp-ver]")) { suspUI.ver = b.dataset.suspVer; pintarSuspensiones(); }
+    else if (b = e.target.closest("[data-susp-club]")) { suspUI.abiertos[b.dataset.suspClub] = b.getAttribute("aria-expanded") !== "true"; pintarSuspensiones(); }
+    else if (b = e.target.closest("[data-susp-id]")) editarSuspension(b.dataset.suspId);
+  });
 
-async function eliminarSancion(id) {
-  const { error } = await sb.from("sanciones").delete().eq("id", id);
-  if (error) { showToast("Error: " + error.message, "error"); return; }
-  showToast("Sanción eliminada", "success");
-  renderAdminContent();
-}
+  const cuerpo = document.getElementById("susp-cuerpo");
+  cuerpo.addEventListener("input", e => {
+    if (!suspAlta) return;
+    if (e.target.matches("[data-susp-qj]")) { suspAlta.q = e.target.value; pintarResultadosAlta(); }
+    if (e.target.matches("[data-susp-nota]")) suspAlta.nota = e.target.value;
+  });
+  cuerpo.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (e.target.closest("summary") && suspEdit) suspEdit.informeAbierto = !e.target.closest("details").open;
+    if (!b || b.disabled) return;
+    const estado = suspEdit || suspAlta;
+    if (!estado) return;
+    if (b.hasAttribute("data-susp-menos") || b.hasAttribute("data-susp-mas")) {
+      const tope = Math.max(MAX_FECHAS_SUSPENSION, estado.total);
+      estado.total = Math.min(tope, Math.max(1, estado.total + (b.hasAttribute("data-susp-mas") ? 1 : -1)));
+      cuerpo.querySelector("output").textContent = estado.total;
+      return;
+    }
+    if (suspEdit) {
+      if (b.dataset.suspEstado) { suspEdit.estado = b.dataset.suspEstado; suspEdit.confirmar = false; pintarEdicionSusp(); }
+      else if (b.hasAttribute("data-susp-guardar")) guardarSuspension(b);
+      else if (b.hasAttribute("data-susp-borrar")) eliminarSuspension(b);
+      return;
+    }
+    const a = suspAlta;
+    if (b.dataset.suspPersona) {
+      a.persona = a.personas[+b.dataset.suspPersona];
+      a.paso = 2;
+      cuerpo.scrollTop = 0;
+      cargarPartidosAlta(categoriasDe(a.persona)[0]);
+    }
+    else if (b.dataset.suspCat) cargarPartidosAlta(b.dataset.suspCat);
+    else if (b.dataset.suspPartido) {
+      a.partido = a.partidos[+b.dataset.suspPartido];
+      const alto = cuerpo.scrollTop;
+      pintarAltaSusp(); cuerpo.scrollTop = alto;
+    }
+    else if (b.hasAttribute("data-susp-siguiente")) { a.paso++; cuerpo.scrollTop = 0; pintarAltaSusp(); }
+    else if (b.hasAttribute("data-susp-atras")) { a.paso--; cuerpo.scrollTop = 0; pintarAltaSusp(); }
+    else if (b.hasAttribute("data-susp-confirmar")) confirmarSuspension(b);
+  });
+})();
+arrastrarParaCerrar(document.getElementById("hoja-susp"), document.querySelector("#hoja-susp .ficha-cab"), cerrarSusp);
 
 // ══════════════════════════════════
 // PANEL ADMIN
@@ -3136,6 +3389,10 @@ let adminSecActual = "posiciones";
 async function renderAdminContent() {
   const cont = document.getElementById("admin-content");
   if (!cont) return;
+  // En Suspensiones se ven todas las categorías juntas y aparece el botón "+ Nueva".
+  const enSuspensiones = adminSecActual === "sanciones";
+  document.getElementById("admin-cat").hidden = enSuspensiones;
+  document.getElementById("admin-nueva-susp").hidden = !enSuspensiones;
   cont.innerHTML = '<div class="no-data">Cargando...</div>';
   const cat = adminCatActual;
 
@@ -3148,7 +3405,7 @@ async function renderAdminContent() {
   } else if (adminSecActual === "fixture") {
     cont.innerHTML = await renderFixture(cat, true);
   } else if (adminSecActual === "sanciones") {
-    cont.innerHTML = await renderSanciones(true);
+    cont.innerHTML = await renderSanciones();
   } else if (adminSecActual === "amarillas") {
     cont.innerHTML = await renderAmarillasAdmin(cat);
   } else if (adminSecActual === "jugadores") {
@@ -3541,7 +3798,7 @@ document.getElementById("miclub-content").addEventListener("click", e => {
   fila.querySelector("button").focus({ preventScroll: true });
   abrirFicha(fila.dataset.ficha);
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarFicha(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { cerrarFicha(); cerrarSusp(); } });
 
 // ══════════════════════════════════
 // APARIENCIA Y NAVEGACIÓN (estilo móvil)
