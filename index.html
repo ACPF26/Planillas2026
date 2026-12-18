@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#1a3fcc">
 <link rel="apple-touch-icon" href="./logo2.png">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   :root {
@@ -1246,7 +1246,11 @@
 <!-- INTRO -->
 <div id="intro-screen" class="hero-bg" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:9999;overflow:hidden;">
   <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(26,63,204,0.22) 0%,transparent 68%);pointer-events:none;"></div>
-  <svg id="intro-svg" viewBox="0 0 717 936" role="img" aria-label="ACPF — Torneo Apertura 2026 — Cuna de Futbolistas" style="position:relative;width:min(80vw,400px);height:auto;max-height:86vh;overflow:visible;filter:drop-shadow(0 0 6px rgba(150,190,255,0.45));"></svg>
+  <div id="intro-estrellas" style="position:absolute;inset:0;pointer-events:none;"></div>
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center;width:100%;">
+  <svg id="intro-svg" viewBox="0 0 717 936" role="img" aria-label="ACPF — Torneo Apertura 2026 — Cuna de Futbolistas" style="position:relative;width:min(80vw,400px);height:auto;max-height:72vh;overflow:visible;filter:drop-shadow(0 0 6px rgba(150,190,255,0.45));"></svg>
+  <div id="intro-saludo" aria-hidden="true" style="position:relative;width:100%;height:84px;margin-top:6px;overflow:visible;"><div id="intro-saludo-txt" style="position:absolute;left:0;right:0;top:0;text-align:center;font:400 min(14.5vw,58px)/1.25 'Great Vibes',cursive;color:#fff4cf;white-space:nowrap;text-shadow:0 0 12px rgba(255,213,74,.7),0 0 28px rgba(255,170,40,.35);clip-path:inset(0 100% 0 0);">Felices Fiestas</div><div id="intro-fugaz" style="position:absolute;left:0;top:0;width:120px;height:3px;border-radius:3px;transform-origin:100% 50%;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 92%);box-shadow:0 0 12px 2px rgba(255,255,255,.65);"></div></div>
+  </div>
 </div>
 
 <!-- MENÚ PRINCIPAL -->
@@ -2537,7 +2541,7 @@ document.addEventListener("click", function(e) {
   const svg = document.getElementById("intro-svg");
   const menu = document.getElementById("login-screen");
   const NS = "http://www.w3.org/2000/svg";
-  const ESPERA = 500;
+  const ESPERA = 1000;
   const anims = [];
 
   function path(d, rule) {
@@ -2582,7 +2586,40 @@ document.addEventListener("click", function(e) {
     dibujar(path(d, "nonzero"), { delay: 900 + k * 38, dur: 900, width: 2.5, fill });
   });
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Felices Fiestas: cielo con estrellas y una estrella fugaz que va revelando el saludo.
+  // Entra cuando el logo está terminando de trazarse.
+  const sinMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const txt = document.getElementById("intro-saludo-txt");
+  const fugaz = document.getElementById("intro-fugaz");
+  const cielo = document.getElementById("intro-estrellas");
+  const alea = (a, b) => a + Math.random() * (b - a);
+  const T_FUGAZ = 1900, DUR_FUGAZ = 1500;
+  if (txt && fugaz && cielo) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 30; i++) {
+      const e = document.createElement("i"), t = alea(1.3, 3.2);
+      e.style.cssText = "position:absolute;border-radius:50%;background:#fff;opacity:0;left:" + alea(2, 98) + "%;top:" + alea(1, 98) + "%;width:" + t + "px;height:" + t + "px";
+      frag.appendChild(e);
+      if (!sinMov) e.animate([{ opacity: .15 }, { opacity: .95 }, { opacity: .15 }], { duration: alea(1800, 3600), delay: 800 + alea(0, 1500), iterations: 4, easing: "ease-in-out", fill: "backwards" });
+      else e.style.opacity = ".6";
+    }
+    cielo.appendChild(frag);
+    if (sinMov) {
+      txt.style.clipPath = "none";
+    } else {
+      const w = txt.parentNode.clientWidth, x0 = -30, x1 = w + 50, y0 = -150, y1 = 40, ang = Math.atan2(y1 - y0, x1 - x0);
+      const pos = f => "translate(" + (x0 - 120 + (x1 - x0) * f) + "px," + (y0 + (y1 - y0) * f) + "px) rotate(" + ang + "rad)";
+      anims.push(fugaz.animate([{ opacity: 0, transform: pos(0) }, { opacity: 1, offset: .08, transform: pos(.08) }, { opacity: 1, offset: .9, transform: pos(.9) }, { opacity: 0, transform: pos(1) }],
+        { duration: DUR_FUGAZ, delay: T_FUGAZ, fill: "both", easing: "cubic-bezier(.45,.1,.6,.9)" }));
+      anims.push(txt.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }],
+        { duration: DUR_FUGAZ * .92, delay: T_FUGAZ + DUR_FUGAZ * .06, fill: "forwards", easing: "cubic-bezier(.45,.1,.6,.9)" }));
+      // brillo que respira mientras dura la intro (no cuenta para terminar)
+      txt.animate([{ textShadow: "0 0 12px rgba(255,213,74,.7), 0 0 28px rgba(255,170,40,.35)" }, { textShadow: "0 0 20px rgba(255,236,150,.95), 0 0 40px rgba(255,170,40,.6)" }],
+        { duration: 1400, delay: T_FUGAZ + DUR_FUGAZ, direction: "alternate", iterations: 3, easing: "ease-in-out" });
+    }
+  }
+
+  if (sinMov) {
     anims.forEach(a => a.finish());
     setTimeout(terminar, 500 + ESPERA);
   } else {
